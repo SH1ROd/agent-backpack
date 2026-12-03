@@ -141,6 +141,7 @@ agent-backpack/
 
 按“现象 → 证据 → 前因后果 → 处理 → 回退 → 经验”的格式记录容易被 Windows 更新重置的小问题，便于以后快速判断和复用处理步骤。
 
+- [2026-12-04 ChatGPT Android Remote 入口缺失，更新手机 App 后恢复](docs/windows-notes/2026-12-04-chatgpt-android-remote.md)
 - [2026-11-28 Windows 11 25H2 更新后右键菜单恢复为新样式](docs/windows-notes/2026-11-28-windows11-context-menu.md)
 - [笔记索引与写作规范](docs/windows-notes/README.md)
 
