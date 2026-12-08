@@ -1,0 +1,291 @@
+label	package	daily_min	year_h	third	system	last_used
+哔哩哔哩	tv.danmaku.bili	68	276	Y		2026-12-08 23:39:21
+微信	com.tencent.mm	40	106	Y		2026-12-08 23:39:22
+向日葵远程控制	com.oray.sunlogin	34	10	Y		2026-12-08 21:57:24
+ChatGPT	com.openai.chatgpt	28	50	Y		2026-12-08 22:14:41
+小红书	com.xingin.xhs	27	26	Y		2026-12-08 23:35:50
+Telegram	org.telegram.messenger	26	34	Y		2026-12-08 22:32:18
+Edge	com.microsoft.emmx	11	30	Y		2026-12-08 21:58:56
+相册	com.miui.gallery	9	2	Y		2026-12-09 00:01:14
+v2rayNG	com.v2ray.ang	5	6	Y		2026-12-08 23:43:58
+Selene	org.moontechlab.selene	4	0	Y		2026-12-08 23:45:55
+设置	com.android.settings	3	0		Y	2026-12-08 23:56:11
+相机	com.android.camera	2	1		Y	2026-12-08 23:15:51
+Instagram	com.instagram.android	1	1	Y		2026-12-08 21:10:50
+短信	com.android.mms	0	0		Y	2026-12-08 18:25:45
+支付宝	com.eg.android.AlipayGphone	0	2	Y		2026-12-08 18:43:27
+日历	com.android.calendar	0	0	Y		2026-12-08 22:13:08
+通讯录与拨号	com.android.contacts	0	0		Y	2026-12-08 18:33:02
+Grok	ai.x.grok	0	0	Y		
+Grok Bot	ai.x.grok.bot	0	0	Y		
+斗鱼	air.tv.douyu.android	0	4	Y		
+geteduroam	app.eduroam.geteduroam	0	0	Y		
+MT管理器	bin.mt.plus	0	0	Y		1970-01-01 08:00:00
+myTag	cc.mytag.cityp	0	0	Y		
+招商银行	cmb.pb	0	0	Y		
+学信网	cn.com.chsi.chsiapp	0	0	Y		
+开市客	cn.com.costco.membership	0	0	Y		
+不背单词	cn.com.langeasy.LangEasyLexis	0	0	Y		
+国家网络身份认证	cn.cyberIdentity.certification	0	0	Y		
+大麦	cn.damai	0	0	Y		
+个人所得税	cn.gov.tax.its	0	0	Y		
+爱思助手	cn.i4.mobile	0	0	Y		
+闪送	cn.ishansong	0	0	Y		
+简拼	cn.poco.jane	0	0	Y		
+滴答清单	cn.ticktick.task	0	0	Y		1970-01-01 08:00:00
+网络工具	cn.tools123.nettools	0	0	Y		
+WPS Office	cn.wps.moffice_eng	0	0	Y		
+Monzo	co.uk.getmondo	0	0	Y		
+铁路12306	com.MobileTicket	0	0	Y		
+去哪儿旅行	com.Qunar	0	0	Y		
+暮光	com.Twilight.app	0	0	Y		
+Taiwan Calendar	com.agus.taiwan.calendar	0	0	Y		
+爱彼迎	com.airbnb.android	0	0	Y		
+钉钉	com.alibaba.android.rimet	0	2	Y		
+千问	com.aliyun.tongyi	0	0	Y		
+亚马逊购物	com.amazon.mShop.android.shopping	0	0	Y		
+中国农业银行	com.android.bankabc	0	0	Y		
+浏览器	com.android.browser	0	0		Y	1970-01-01 08:00:00
+Chrome	com.android.chrome	0	0	Y		1970-01-01 08:00:00
+时钟	com.android.deskclock	0	1	Y		1970-01-01 08:00:00
+电子邮件	com.android.email	0	0	Y		
+文件管理	com.android.fileexplorer	0	0		Y	
+录音机	com.android.soundrecorder	0	0	Y		1970-01-01 08:00:00
+Google Play 商店	com.android.vending	0	0		Y	1970-01-01 08:00:00
+Apple Music	com.apple.android.music	0	0	Y		
+MacroDroid	com.arlosoft.macrodroid	0	0	Y		
+PassWallet	com.attidomobile.passwallet	0	0	Y		
+高德地图	com.autonavi.minimap	0	3	Y		
+Authenticator	com.azure.authenticator	0	0	Y		1970-01-01 08:00:00
+百度网盘	com.baidu.netdisk	0	0	Y		
+百度贴吧	com.baidu.tieba	0	0	Y		
+必剪	com.bilibili.studio	0	0	Y		
+Booking.com缤客	com.booking	0	0	Y		
+Bose Connect	com.bose.monet	0	0	Y		
+晶御智能	com.bshg.homeconnect.android.release.china	0	0	Y		
+央视频	com.cctv.yangshipin.app.androidp	0	0	Y		
+圆周旅迹	com.chaochaoshishi.slytherin	0	0	Y		
+学习通	com.chaoxing.mobile	0	0	Y		
+春秋航空	com.china3s.android	0	0	Y		
+中国移动云盘	com.chinamobile.mcloud	0	0	Y		
+中国银行	com.chinamworld.bocmbci	0	0	Y		
+中国建设银行	com.chinamworld.main	0	0	Y		
+酷安	com.coolapk.market	0	0	Y		
+留学e网通	com.cscse.app	0	0	Y		
+DeepSeek	com.deepseek.chat	0	0	Y		
+Flud	com.delphicoder.flud	0	0	Y		
+墨记日记	com.denglin.moji	0	0	Y		
+大众点评	com.dianping.v1	0	0	Y		
+Discord	com.discord	0	0	Y		
+动漫之家	com.dmzj.manhua	0	0	Y		
+豆瓣	com.douban.frodo	0	0	Y		
+万能遥控	com.duokan.phone.remotecontroller	0	0	Y		
+虎牙直播	com.duowan.kiwi	0	0	Y		
+Plants vs. Zombies FREE	com.ea.game.pvzfree_row	0	0	Y		
+Temu	com.einnovation.temu	0	0	Y		
+Epic Games	com.epicgames.portal	0	0	Y		
+ES文件浏览器	com.estrongs.android.pop	0	0	Y		
+欧路词典	com.eusoft.eudic	0	0	Y		
+FACEIT	com.faceit.mobile	0	0	Y		
+MobileGlues	com.fcl.plugin.mobileglues	0	0	Y		
+First Bus	com.firstgroup.first.bus	0	0	Y		
+5EPlay	com.fiveplay	0	0	Y		1970-01-01 08:00:00
+随身乐队	com.gamestar.pianoperfect	0	0	Y		
+GeoGuessr	com.geoguessr.app	0	0	Y		
+GitHub	com.github.android	0	0	Y		
+Clash for Android	com.github.kr328.clash	0	0	Y		
+foodpanda 	com.global.foodpanda.android	0	0	Y		
+Nonogram galaxy	com.gmail.joystudio808.nonogram	0	0	Y		
+Gemini	com.google.android.apps.bard	0	0	Y		
+Drive	com.google.android.apps.docs	0	0	Y		
+Maps	com.google.android.apps.maps	0	0	Y		
+Gallery	com.google.android.apps.photosgo	0	0	Y		
+翻译	com.google.android.apps.translate	0	0	Y		
+Google 钱包	com.google.android.apps.walletnfcrel	0	0	Y		1970-01-01 08:00:00
+文件	com.google.android.documentsui	0	0		Y	
+Gmail	com.google.android.gm	0	0	Y		
+Google	com.google.android.googlequicksearchbox	0	2	Y		
+Gboard	com.google.android.inputmethod.latin	0	0	Y		
+Keep Notes	com.google.android.keep	0	0	Y		1970-01-01 08:00:00
+YouTube	com.google.android.youtube	0	15	Y		
+智能镜头	com.google.ar.lens	0	0	Y		
+Google Earth	com.google.earth	0	0	Y		1970-01-01 08:00:00
+GoPro Quik	com.gopro.smarty	0	0	Y		
+中国移动	com.greenpoint.android.mc10086.activity	0	0	Y		
+Lloyds	com.grppl.android.shell.CMBlloydsTSB73	0	0	Y		
+浙里办	com.hanweb.android.zhejiang.activity	0	0	Y		
+Sky castle - nonogram	com.healingjjam.skycastle	0	0	Y		
+同花顺	com.hexin.plat.android	0	0	Y		
+HKExpress	com.hkexpress.android	0	0	Y		
+BOSS直聘	com.hpbr.bosszhipin	0	0	Y		
+智慧生活	com.huawei.smarthome	0	0	Y		
+Slay the Spire	com.humble.SlayTheSpire	0	0	Y		
+中国工商银行	com.icbc	0	0	Y		
+讯飞输入法	com.iflytek.inputmethod	0	0	Y		1970-01-01 08:00:00
+IKEA Shopping	com.ikea.ikano.store	0	0	Y		
+UOB ACTIVE	com.innovatise.uobsport	0	0	Y		
+Web Video Caster	com.instantbits.cast.webvideo	0	0	Y		
+亿点连接	com.jf.wifihelper	0	0	Y		1970-01-01 08:00:00
+京东	com.jingdong.app.mall	0	0	Y		
+货拉拉	com.lalamove.huolala.client	0	0	Y		
+HiNative	com.lang8.hinative	0	0	Y		
+豆包	com.larus.nova	0	0	Y		
+MyLebara	com.lebara.wallet	0	0	Y		
+小立管家	com.leelen.community	0	0	Y		
+贝壳找房	com.lianjia.beike	0	0	Y		1970-01-01 08:00:00
+Lidl Plus	com.lidl.eci.lidlplus	0	0	Y		
+力扣 LeetCode	com.lingkou.leetcode	0	0	Y		
+两步路户外助手	com.lolaage.tbulu.tools	0	0	Y		
+小黑盒	com.max.xiaoheihe	0	0	Y		
+麦当劳	com.mcdonalds.gma.cn	0	0	Y		
+123云盘	com.mfcloudcalculate.networkdisk	0	0	Y		
+小米耳机	com.mi.earphone	0	0	Y		
+Bing	com.microsoft.bing	0	0	Y		
+Outlook	com.microsoft.office.outlook	0	0	Y		
+Microsoft Word	com.microsoft.office.word	0	0	Y		
+Teams	com.microsoft.teams	0	0	Y		
+Xbox	com.microsoft.xboxone.smartglass	0	0	Y		
+钱包	com.mipay.wallet	0	0	Y		
+计算器	com.miui.calculator	0	0	Y		
+指南针	com.miui.compass	0	0	Y		
+查找设备	com.miui.findmy	0	0	Y		
+家人守护	com.miui.greenguard	0	0		Y	
+服务与反馈	com.miui.miservice	0	0	Y		
+笔记	com.miui.notes	0	0	Y		1970-01-01 08:00:00
+系统服务组件	com.miui.securityadd	0	0		Y	1970-01-01 08:00:00
+手机管家	com.miui.securitymanager	0	0	Y		
+主题商店	com.miui.themestore	0	0	Y		1970-01-01 08:00:00
+全球上网	com.miui.virtualsim	0	0	Y		
+天气	com.miui.weather2	0	0	Y		1970-01-01 08:00:00
+Transit Card Balance	com.mobiucare.cardreader	0	0	Y		
+Minecraft	com.mojang.minecraftpe	0	2	Y		
+三竹股市	com.mtk	0	0	Y		
+三竹智選股	com.mtk.stockselection	0	0	Y		
+UNiDAYS	com.myunidays	0	0	Y		
+Papago	com.naver.labs.translator	0	0	Y		
+网易BUFF	com.netease.buff	0	0	Y		
+网易云音乐	com.netease.cloudmusic	0	0	Y		
+네이버 메일	com.nhn.android.mail	0	0	Y		
+NAVER 地图	com.nhn.android.nmap	0	0	Y		
+NAVER	com.nhn.android.search	0	0	Y		
+好签	com.nj.wellsign	0	0	Y		
+牛客	com.nowcoder.app.florida	0	0	Y		
+n-Track Tuner	com.ntrack.tuner	0	0	Y		
+Scene	com.omarea.vtools	0	0	Y		
+University of Bristol	com.ombiel.campusm.bristol	0	0	Y		
+VidHub	com.oumi.utility.media.hub	0	0	Y		
+TrainPal	com.pal.train	0	0	Y		
+Sonicare	com.philips.cdp.ohc.tuscany	0	0	Y		
+精品骰子	com.polaris.dice	0	0	Y		
+Kazumi	com.predidit.kazumi	0	0	Y		
+Prisma3D	com.prisma3D.prisma3D	0	0	Y		
+完美世界电竞	com.pwrd.steam.esports	0	0	Y		
+360摄像机	com.qihoo.camera	0	0	Y		
+360智慧生活	com.qihoo.smart	0	0	Y		
+夸克	com.quark.browser	0	0	Y		
+Reddit	com.reddit.frontpage	0	0	Y		
+Roborock	com.roborock.smart	0	0	Y		
+BBPlayer	com.roitium.bbplayer	0	0	Y		1970-01-01 08:00:00
+WiFi魔盒	com.ruijie.wifim	0	0	Y		
+中国国航	com.rytong.airchina	0	0	Y		
+Sainsbury’s	com.sainsburys.gol	0	0	Y		
+배달의민족	com.sampleapp	0	0	Y		
+aTrust	com.sangfor.atrust	0	0	Y		
+美团	com.sankuai.meituan	0	0	Y		
+滴滴	com.sdu.didi.psnger	0	0	Y		
+顺丰速运	com.sf.activity	0	0	Y		
+网上国网	com.sgcc.wsgw.cn	0	0	Y		
+微博	com.sina.weibo	0	0	Y		
+杭州市民卡	com.smk	0	0	Y		
+Imaging Edge	com.sony.playmemories.mobile	0	0	Y		
+Spotify	com.spotify.music	0	0	Y		1970-01-01 08:00:00
+飞书	com.ss.android.lark	0	0	Y		
+抖音	com.ss.android.ugc.aweme	0	0	Y		
+Honda电动	com.sundiro.honda.electric	0	0	Y		
+DS file	com.synology.DSfile	0	0	Y		
+Drive	com.synology.dsdrive	0	0	Y		1970-01-01 08:00:00
+Photos	com.synology.projectkailash	0	0	Y		
+闲鱼	com.taobao.idlefish	0	0	Y		
+淘宝	com.taobao.taobao	0	3	Y		
+飞猪旅行	com.taobao.trip	0	0	Y		
+TeamSpeak	com.teamspeak.ts3client	0	0	Y		
+QQ邮箱	com.tencent.androidqqmail	0	1	Y		1970-01-01 08:00:00
+掌上无畏契约	com.tencent.apps.valorant	0	0	Y		
+元宝	com.tencent.hunyuan.app.chat	0	0	Y		
+QQ	com.tencent.mobileqq	0	0	Y		
+腾讯会议	com.tencent.wemeet.app	0	0	Y		
+Termux	com.termux	0	0	Y		
+Tesco	com.tesco.grocery.view	0	0	Y		
+天眼查	com.tianyancha.skyeye	0	0	Y		
+Tmoney	com.tmoney.mkoreatourcard	0	0	Y		
+交管12123	com.tmri.app.main	0	0	Y		
+tricount	com.tribab.tricount.android	0	0	Y		
+Fold Craft Launcher	com.tungsten.fcl	0	0	Y		
+智能生活	com.tuya.smartlifeiot	0	0	Y		
+X	com.twitter.android	0	0	Y		
+Uber	com.ubercab	0	0	Y		
+Uber Eats	com.ubercab.eats	0	0	Y		
+航旅纵横	com.umetrip.android.msky.app	0	0	Y		
+云闪付	com.unionpay	0	0	Y		
+知识星球	com.unnoo.quan	0	0	Y		
+纪念碑谷	com.ustwo.mv.epicgames	0	0	Y		
+Coach	com.utrack.nationalexpress	0	0	Y		
+悠悠有品	com.uu898.uuhavequality	0	0	Y		
+Steam	com.valvesoftware.android.steam.community	0	0	Y		
+Steam Chat	com.valvesoftware.android.steam.friendsui	0	0	Y		
+Star Walk 2	com.vitotechnology.StarWalk2Free	0	0	Y		
+Oopz	com.weilaishanhai.oopz	0	1	Y		1970-01-01 08:00:00
+WhatsApp	com.whatsapp	0	0	Y		1970-01-01 08:00:00
+WiZ V2	com.wizconnected.wiz2	0	0	Y		
+盒马	com.wudaokou.hippo	0	0	Y		
+Lyricify	com.wxriw.lyricifymobile	0	0	Y		
+我是谜	com.wzf.fan	0	0	Y		
+应用商店	com.xiaomi.market	0	0		Y	1970-01-01 08:00:00
+小米WiFi	com.xiaomi.router	0	0	Y		1970-01-01 08:00:00
+AI扫描	com.xiaomi.scanner	0	0	Y		
+小米商城	com.xiaomi.shop	0	0	Y		
+米家	com.xiaomi.smarthome	0	0	Y		
+喜马拉雅	com.ximalaya.ting.android	0	0	Y		
+Cathay Pacific	com.xs2theworld.cxmobile	0	0	Y		
+拼多多	com.xunmeng.pinduoduo	0	0	Y		
+雅迪智行	com.yadea.smartmoto	0	0	Y		
+华鑫星途	com.yoomi.t1.huaxin	0	0	Y		
+网易有道词典	com.youdao.dict	0	0	Y		
+语雀	com.yuque.mobile.android.app	0	0	Y		
+智联招聘	com.zhaopin.social	0	0	Y		
+知乎	com.zhihu.android	0	0	Y		
+中信证券	com.zxscnew	0	0	Y		
+SHEIN	com.zzkko	0	0	Y		
+携程旅行	ctrip.android.view	0	0	Y		
+Trip.com	ctrip.english	0	0	Y		
+FlixBus	de.flixbus.app	0	0	Y		
+Hearing Number	edu.jhu.android.hearingnumber	0	0	Y		
+Bolt	ee.mtakso.client	0	0	Y		
+李跳跳	hello.litiaotiao.app	0	0	Y		
+EasyEUICC	im.angry.easyeuicc	0	0	Y		
+ScreenStream	info.dvkr.screenstream	0	0	Y		2026-12-08 23:13:39
+MB Loader	io.bambosan.mbloader	0	0	Y		
+阅读	io.legado.app.release	0	0	Y		
+壁纸引擎	io.wallpaperengine.weclient	0	0	Y		
+VoiceTra	jp.go.nict.voicetra	0	0	Y		
+LINE	jp.naver.line.android	0	0	Y		
+Cellular-Z	make.more.r2d2.cellular_z	0	0	Y		
+Obsidian	md.obsidian	0	4	Y		
+Shizuku	moe.shizuku.privileged.api	0	0	Y		
+Markor	net.gsantner.markor	0	0	Y		
+Coverage	net.pinpointglobal.surveyapp	0	0	Y		
+Skyscanner	net.skyscanner.android.main	0	0	Y		
+风云格式工厂	net.windcloud.explorer	0	0	Y		
+Xmind	net.xmind.doughnut	0	0	Y		
+ODEON	nz.co.vista.android.movie.odeoncinemas	0	0	Y		
+Auto.js	org.autojs.autojs	0	0	Y		
+VLC	org.videolan.vlc	0	0	Y		
+Speedtest	org.zwanoo.android.speedtest	0	0	Y		
+极简节拍器	studio.dugu.metronome	0	0	Y		
+Sudoku	sudoku.classic.easy.puzzle.free.brain	0	0	Y		
+Torrent Search Revolution V2	torrent.search.revolutionv2	0	0	Y		
+Twitch	tv.twitch.android.app	0	0	Y		
+HSBC UK	uk.co.hsbc.hsbcukmobilebanking	0	0	Y		
+UK Immigration: ID Check	uk.gov.HomeOffice.ho2	0	0	Y		
+Zoom	us.zoom.videomeetings	0	0	Y		
+Washnet	wn.washnet.app	0	0	Y		

@@ -1,0 +1,2728 @@
+{
+  "device": {
+    "model": "25098PN5AC",
+    "brand": "Xiaomi",
+    "android_version": "16",
+    "sdk": "36",
+    "hyperos": "OS3.0",
+    "miui": "V816",
+    "device_code": "pandora",
+    "serial": "wireless-adb"
+  },
+  "collected_at": "2026-12-09T00:07:01.004329+08:00",
+  "usage_time_range": {
+    "daily": "2026/12/8 18:07 – 2026/12/9 00:05",
+    "weekly": "2026/12/8 18:07 – 2026/12/9 00:05",
+    "monthly": "2026/12/8 18:07 – 2026/12/9 00:05",
+    "yearly": "2026/10/14 17:35 – 2026/12/9 00:05"
+  },
+  "categories": {
+    "AI 助手": [
+      {
+        "package": "com.openai.chatgpt",
+        "label": "ChatGPT",
+        "daily_minutes": 28.0,
+        "yearly_hours": 50.6,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "2026-12-08 22:14:41"
+      },
+      {
+        "package": "com.deepseek.chat",
+        "label": "DeepSeek",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.4,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.google.android.apps.bard",
+        "label": "Gemini",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "ai.x.grok",
+        "label": "Grok",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "ai.x.grok.bot",
+        "label": "Grok Bot",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.tencent.hunyuan.app.chat",
+        "label": "元宝",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.aliyun.tongyi",
+        "label": "千问",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.larus.nova",
+        "label": "豆包",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.4,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      }
+    ],
+    "社交通讯": [
+      {
+        "package": "com.tencent.mm",
+        "label": "微信",
+        "daily_minutes": 40.5,
+        "yearly_hours": 106.5,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "2026-12-08 23:39:22"
+      },
+      {
+        "package": "com.xingin.xhs",
+        "label": "小红书",
+        "daily_minutes": 27.3,
+        "yearly_hours": 26.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "2026-12-08 23:35:50"
+      },
+      {
+        "package": "org.telegram.messenger",
+        "label": "Telegram",
+        "daily_minutes": 26.7,
+        "yearly_hours": 34.8,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "2026-12-08 22:32:18"
+      },
+      {
+        "package": "com.instagram.android",
+        "label": "Instagram",
+        "daily_minutes": 1.5,
+        "yearly_hours": 1.7,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "2026-12-08 21:10:50"
+      },
+      {
+        "package": "com.android.mms",
+        "label": "短信",
+        "daily_minutes": 0.8,
+        "yearly_hours": 0.4,
+        "is_third_party": false,
+        "has_launcher": true,
+        "last_used": "2026-12-08 18:25:45"
+      },
+      {
+        "package": "com.android.contacts",
+        "label": "通讯录与拨号",
+        "daily_minutes": 0.1,
+        "yearly_hours": 0.2,
+        "is_third_party": false,
+        "has_launcher": true,
+        "last_used": "2026-12-08 18:33:02"
+      },
+      {
+        "package": "com.discord",
+        "label": "Discord",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.google.android.gm",
+        "label": "Gmail",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "jp.naver.line.android",
+        "label": "LINE",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.weilaishanhai.oopz",
+        "label": "Oopz",
+        "daily_minutes": 0.0,
+        "yearly_hours": 1.3,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.microsoft.office.outlook",
+        "label": "Outlook",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.tencent.mobileqq",
+        "label": "QQ",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.4,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.tencent.androidqqmail",
+        "label": "QQ邮箱",
+        "daily_minutes": 0.0,
+        "yearly_hours": 2.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.teamspeak.ts3client",
+        "label": "TeamSpeak",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.whatsapp",
+        "label": "WhatsApp",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.twitter.android",
+        "label": "X",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.sina.weibo",
+        "label": "微博",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.android.email",
+        "label": "电子邮件",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.unnoo.quan",
+        "label": "知识星球",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.nhn.android.mail",
+        "label": "네이버 메일",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      }
+    ],
+    "影音娱乐": [
+      {
+        "package": "tv.danmaku.bili",
+        "label": "哔哩哔哩",
+        "daily_minutes": 68.7,
+        "yearly_hours": 276.2,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "2026-12-08 23:39:21"
+      },
+      {
+        "package": "org.moontechlab.selene",
+        "label": "Selene",
+        "daily_minutes": 4.6,
+        "yearly_hours": 0.4,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "2026-12-08 23:45:55"
+      },
+      {
+        "package": "com.apple.android.music",
+        "label": "Apple Music",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.2,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.roitium.bbplayer",
+        "label": "BBPlayer",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.predidit.kazumi",
+        "label": "Kazumi",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.3,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.wxriw.lyricifymobile",
+        "label": "Lyricify",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.spotify.music",
+        "label": "Spotify",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.8,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "tv.twitch.android.app",
+        "label": "Twitch",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "org.videolan.vlc",
+        "label": "VLC",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.oumi.utility.media.hub",
+        "label": "VidHub",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.instantbits.cast.webvideo",
+        "label": "Web Video Caster",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.google.android.youtube",
+        "label": "YouTube",
+        "daily_minutes": 0.0,
+        "yearly_hours": 15.8,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.ntrack.tuner",
+        "label": "n-Track Tuner",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.ximalaya.ting.android",
+        "label": "喜马拉雅",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.cctv.yangshipin.app.androidp",
+        "label": "央视频",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.bilibili.studio",
+        "label": "必剪",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.5,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.ss.android.ugc.aweme",
+        "label": "抖音",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.4,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "air.tv.douyu.android",
+        "label": "斗鱼",
+        "daily_minutes": 0.0,
+        "yearly_hours": 4.9,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "studio.dugu.metronome",
+        "label": "极简节拍器",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.netease.cloudmusic",
+        "label": "网易云音乐",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.duowan.kiwi",
+        "label": "虎牙直播",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.gamestar.pianoperfect",
+        "label": "随身乐队",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      }
+    ],
+    "游戏": [
+      {
+        "package": "com.fiveplay",
+        "label": "5EPlay",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.3,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.epicgames.portal",
+        "label": "Epic Games",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.faceit.mobile",
+        "label": "FACEIT",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.tungsten.fcl",
+        "label": "Fold Craft Launcher",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.geoguessr.app",
+        "label": "GeoGuessr",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "io.bambosan.mbloader",
+        "label": "MB Loader",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.mojang.minecraftpe",
+        "label": "Minecraft",
+        "daily_minutes": 0.0,
+        "yearly_hours": 2.3,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.fcl.plugin.mobileglues",
+        "label": "MobileGlues",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.gmail.joystudio808.nonogram",
+        "label": "Nonogram galaxy",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.ea.game.pvzfree_row",
+        "label": "Plants vs. Zombies FREE",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.healingjjam.skycastle",
+        "label": "Sky castle - nonogram",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.humble.SlayTheSpire",
+        "label": "Slay the Spire",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.valvesoftware.android.steam.community",
+        "label": "Steam",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.valvesoftware.android.steam.friendsui",
+        "label": "Steam Chat",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "sudoku.classic.easy.puzzle.free.brain",
+        "label": "Sudoku",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.microsoft.xboxone.smartglass",
+        "label": "Xbox",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.pwrd.steam.esports",
+        "label": "完美世界电竞",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.9,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.max.xiaoheihe",
+        "label": "小黑盒",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.uu898.uuhavequality",
+        "label": "悠悠有品",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.wzf.fan",
+        "label": "我是谜",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.tencent.apps.valorant",
+        "label": "掌上无畏契约",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.polaris.dice",
+        "label": "精品骰子",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.ustwo.mv.epicgames",
+        "label": "纪念碑谷",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.netease.buff",
+        "label": "网易BUFF",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.7,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      }
+    ],
+    "阅读社区": [
+      {
+        "package": "com.reddit.frontpage",
+        "label": "Reddit",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.dmzj.manhua",
+        "label": "动漫之家",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.baidu.tieba",
+        "label": "百度贴吧",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.zhihu.android",
+        "label": "知乎",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.douban.frodo",
+        "label": "豆瓣",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.3,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "io.legado.app.release",
+        "label": "阅读",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      }
+    ],
+    "购物消费": [
+      {
+        "package": "com.ikea.ikano.store",
+        "label": "IKEA Shopping",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.lidl.eci.lidlplus",
+        "label": "Lidl Plus",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.zzkko",
+        "label": "SHEIN",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.sainsburys.gol",
+        "label": "Sainsbury’s",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.einnovation.temu",
+        "label": "Temu",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.tesco.grocery.view",
+        "label": "Tesco",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.myunidays",
+        "label": "UNiDAYS",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.amazon.mShop.android.shopping",
+        "label": "亚马逊购物",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.jingdong.app.mall",
+        "label": "京东",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.xiaomi.shop",
+        "label": "小米商城",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "cn.com.costco.membership",
+        "label": "开市客",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.xunmeng.pinduoduo",
+        "label": "拼多多",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.taobao.taobao",
+        "label": "淘宝",
+        "daily_minutes": 0.0,
+        "yearly_hours": 3.8,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.wudaokou.hippo",
+        "label": "盒马",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.taobao.idlefish",
+        "label": "闲鱼",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.7,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      }
+    ],
+    "生活服务": [
+      {
+        "package": "net.pinpointglobal.surveyapp",
+        "label": "Coverage",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "nz.co.vista.android.movie.odeoncinemas",
+        "label": "ODEON",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "uk.gov.HomeOffice.ho2",
+        "label": "UK Immigration: ID Check",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.innovatise.uobsport",
+        "label": "UOB ACTIVE",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.ubercab.eats",
+        "label": "Uber Eats",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "wn.washnet.app",
+        "label": "Washnet",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.global.foodpanda.android",
+        "label": "foodpanda ",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.greenpoint.android.mc10086.activity",
+        "label": "中国移动",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.7,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.tmri.app.main",
+        "label": "交管12123",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.dianping.v1",
+        "label": "大众点评",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "cn.damai",
+        "label": "大麦",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.smk",
+        "label": "杭州市民卡",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.8,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.hanweb.android.zhejiang.activity",
+        "label": "浙里办",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.sgcc.wsgw.cn",
+        "label": "网上国网",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.sankuai.meituan",
+        "label": "美团",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.lianjia.beike",
+        "label": "贝壳找房",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.lalamove.huolala.client",
+        "label": "货拉拉",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.6,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "cn.ishansong",
+        "label": "闪送",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.sf.activity",
+        "label": "顺丰速运",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.mcdonalds.gma.cn",
+        "label": "麦当劳",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.sampleapp",
+        "label": "배달의민족",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      }
+    ],
+    "出行旅行": [
+      {
+        "package": "ee.mtakso.client",
+        "label": "Bolt",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.booking",
+        "label": "Booking.com缤客",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.xs2theworld.cxmobile",
+        "label": "Cathay Pacific",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.utrack.nationalexpress",
+        "label": "Coach",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.firstgroup.first.bus",
+        "label": "First Bus",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "de.flixbus.app",
+        "label": "FlixBus",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.google.earth",
+        "label": "Google Earth",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.hkexpress.android",
+        "label": "HKExpress",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.sundiro.honda.electric",
+        "label": "Honda电动",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.google.android.apps.maps",
+        "label": "Maps",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.3,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.nhn.android.nmap",
+        "label": "NAVER 地图",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "net.skyscanner.android.main",
+        "label": "Skyscanner",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.tmoney.mkoreatourcard",
+        "label": "Tmoney",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.pal.train",
+        "label": "TrainPal",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.mobiucare.cardreader",
+        "label": "Transit Card Balance",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "ctrip.english",
+        "label": "Trip.com",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.ubercab",
+        "label": "Uber",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "cc.mytag.cityp",
+        "label": "myTag",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.lolaage.tbulu.tools",
+        "label": "两步路户外助手",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.rytong.airchina",
+        "label": "中国国航",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.Qunar",
+        "label": "去哪儿旅行",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.chaochaoshishi.slytherin",
+        "label": "圆周旅迹",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "ctrip.android.view",
+        "label": "携程旅行",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.4,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.china3s.android",
+        "label": "春秋航空",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.sdu.didi.psnger",
+        "label": "滴滴",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.airbnb.android",
+        "label": "爱彼迎",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.umetrip.android.msky.app",
+        "label": "航旅纵横",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.MobileTicket",
+        "label": "铁路12306",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.yadea.smartmoto",
+        "label": "雅迪智行",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.taobao.trip",
+        "label": "飞猪旅行",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.autonavi.minimap",
+        "label": "高德地图",
+        "daily_minutes": 0.0,
+        "yearly_hours": 3.2,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      }
+    ],
+    "金融支付": [
+      {
+        "package": "com.eg.android.AlipayGphone",
+        "label": "支付宝",
+        "daily_minutes": 0.4,
+        "yearly_hours": 2.6,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "2026-12-08 18:43:27"
+      },
+      {
+        "package": "com.google.android.apps.walletnfcrel",
+        "label": "Google 钱包",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "uk.co.hsbc.hsbcukmobilebanking",
+        "label": "HSBC UK",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.grppl.android.shell.CMBlloydsTSB73",
+        "label": "Lloyds",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "co.uk.getmondo",
+        "label": "Monzo",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.lebara.wallet",
+        "label": "MyLebara",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.attidomobile.passwallet",
+        "label": "PassWallet",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.mtk.stockselection",
+        "label": "三竹智選股",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.mtk",
+        "label": "三竹股市",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "cn.gov.tax.its",
+        "label": "个人所得税",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.zxscnew",
+        "label": "中信证券",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.android.bankabc",
+        "label": "中国农业银行",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.icbc",
+        "label": "中国工商银行",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.chinamworld.main",
+        "label": "中国建设银行",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.chinamworld.bocmbci",
+        "label": "中国银行",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.unionpay",
+        "label": "云闪付",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.yoomi.t1.huaxin",
+        "label": "华鑫星途",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.hexin.plat.android",
+        "label": "同花顺",
+        "daily_minutes": 0.0,
+        "yearly_hours": 1.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "cmb.pb",
+        "label": "招商银行",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.mipay.wallet",
+        "label": "钱包",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      }
+    ],
+    "工作学习": [
+      {
+        "package": "com.hpbr.bosszhipin",
+        "label": "BOSS直聘",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.2,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.google.android.apps.docs",
+        "label": "Drive",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.github.android",
+        "label": "GitHub",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.4,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "edu.jhu.android.hearingnumber",
+        "label": "Hearing Number",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.lang8.hinative",
+        "label": "HiNative",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.google.android.keep",
+        "label": "Keep Notes",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "net.gsantner.markor",
+        "label": "Markor",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.microsoft.office.word",
+        "label": "Microsoft Word",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "md.obsidian",
+        "label": "Obsidian",
+        "daily_minutes": 0.0,
+        "yearly_hours": 4.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.naver.labs.translator",
+        "label": "Papago",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.vitotechnology.StarWalk2Free",
+        "label": "Star Walk 2",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.microsoft.teams",
+        "label": "Teams",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.ombiel.campusm.bristol",
+        "label": "University of Bristol",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "jp.go.nict.voicetra",
+        "label": "VoiceTra",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "cn.wps.moffice_eng",
+        "label": "WPS Office",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "net.xmind.doughnut",
+        "label": "Xmind",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "us.zoom.videomeetings",
+        "label": "Zoom",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.tribab.tricount.android",
+        "label": "tricount",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "cn.com.langeasy.LangEasyLexis",
+        "label": "不背单词",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.lingkou.leetcode",
+        "label": "力扣 LeetCode",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.denglin.moji",
+        "label": "墨记日记",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.tianyancha.skyeye",
+        "label": "天眼查",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.nj.wellsign",
+        "label": "好签",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.chaoxing.mobile",
+        "label": "学习通",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "cn.com.chsi.chsiapp",
+        "label": "学信网",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.zhaopin.social",
+        "label": "智联招聘",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.eusoft.eudic",
+        "label": "欧路词典",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "cn.ticktick.task",
+        "label": "滴答清单",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.4,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.nowcoder.app.florida",
+        "label": "牛客",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.cscse.app",
+        "label": "留学e网通",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.miui.notes",
+        "label": "笔记",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.2,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.youdao.dict",
+        "label": "网易有道词典",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.google.android.apps.translate",
+        "label": "翻译",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.tencent.wemeet.app",
+        "label": "腾讯会议",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.yuque.mobile.android.app",
+        "label": "语雀",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.alibaba.android.rimet",
+        "label": "钉钉",
+        "daily_minutes": 0.0,
+        "yearly_hours": 2.8,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.ss.android.lark",
+        "label": "飞书",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      }
+    ],
+    "智能硬件": [
+      {
+        "package": "com.qihoo.camera",
+        "label": "360摄像机",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.qihoo.smart",
+        "label": "360智慧生活",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.bose.monet",
+        "label": "Bose Connect",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.gopro.smarty",
+        "label": "GoPro Quik",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.sony.playmemories.mobile",
+        "label": "Imaging Edge",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.roborock.smart",
+        "label": "Roborock",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.philips.cdp.ohc.tuscany",
+        "label": "Sonicare",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.wizconnected.wiz2",
+        "label": "WiZ V2",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.duokan.phone.remotecontroller",
+        "label": "万能遥控",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.leelen.community",
+        "label": "小立管家",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.xiaomi.router",
+        "label": "小米WiFi",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.mi.earphone",
+        "label": "小米耳机",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.bshg.homeconnect.android.release.china",
+        "label": "晶御智能",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.huawei.smarthome",
+        "label": "智慧生活",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.tuya.smartlifeiot",
+        "label": "智能生活",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.xiaomi.smarthome",
+        "label": "米家",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      }
+    ],
+    "系统工具": [
+      {
+        "package": "com.oray.sunlogin",
+        "label": "向日葵远程控制",
+        "daily_minutes": 34.5,
+        "yearly_hours": 10.4,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "2026-12-08 21:57:24"
+      },
+      {
+        "package": "com.microsoft.emmx",
+        "label": "Edge",
+        "daily_minutes": 11.5,
+        "yearly_hours": 30.8,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "2026-12-08 21:58:56"
+      },
+      {
+        "package": "com.miui.gallery",
+        "label": "相册",
+        "daily_minutes": 9.0,
+        "yearly_hours": 2.4,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "2026-12-09 00:01:14"
+      },
+      {
+        "package": "com.v2ray.ang",
+        "label": "v2rayNG",
+        "daily_minutes": 5.5,
+        "yearly_hours": 6.8,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "2026-12-08 23:43:58"
+      },
+      {
+        "package": "com.android.settings",
+        "label": "设置",
+        "daily_minutes": 3.6,
+        "yearly_hours": 0.6,
+        "is_third_party": false,
+        "has_launcher": true,
+        "last_used": "2026-12-08 23:56:11"
+      },
+      {
+        "package": "com.android.camera",
+        "label": "相机",
+        "daily_minutes": 2.4,
+        "yearly_hours": 1.5,
+        "is_third_party": false,
+        "has_launcher": true,
+        "last_used": "2026-12-08 23:15:51"
+      },
+      {
+        "package": "com.android.calendar",
+        "label": "日历",
+        "daily_minutes": 0.1,
+        "yearly_hours": 0.3,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "2026-12-08 22:13:08"
+      },
+      {
+        "package": "com.mfcloudcalculate.networkdisk",
+        "label": "123云盘",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.xiaomi.scanner",
+        "label": "AI扫描",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.azure.authenticator",
+        "label": "Authenticator",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "org.autojs.autojs",
+        "label": "Auto.js",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.microsoft.bing",
+        "label": "Bing",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "make.more.r2d2.cellular_z",
+        "label": "Cellular-Z",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.android.chrome",
+        "label": "Chrome",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.github.kr328.clash",
+        "label": "Clash for Android",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.synology.DSfile",
+        "label": "DS file",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.synology.dsdrive",
+        "label": "Drive",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.9,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.estrongs.android.pop",
+        "label": "ES文件浏览器",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "im.angry.easyeuicc",
+        "label": "EasyEUICC",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.delphicoder.flud",
+        "label": "Flud",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.google.android.apps.photosgo",
+        "label": "Gallery",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.google.android.inputmethod.latin",
+        "label": "Gboard",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.google.android.googlequicksearchbox",
+        "label": "Google",
+        "daily_minutes": 0.0,
+        "yearly_hours": 2.4,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.android.vending",
+        "label": "Google Play 商店",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": false,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "bin.mt.plus",
+        "label": "MT管理器",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.9,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.arlosoft.macrodroid",
+        "label": "MacroDroid",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.nhn.android.search",
+        "label": "NAVER",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.synology.projectkailash",
+        "label": "Photos",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.8,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.prisma3D.prisma3D",
+        "label": "Prisma3D",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.omarea.vtools",
+        "label": "Scene",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "info.dvkr.screenstream",
+        "label": "ScreenStream",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.6,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "2026-12-08 23:13:39"
+      },
+      {
+        "package": "moe.shizuku.privileged.api",
+        "label": "Shizuku",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "org.zwanoo.android.speedtest",
+        "label": "Speedtest",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.agus.taiwan.calendar",
+        "label": "Taiwan Calendar",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.termux",
+        "label": "Termux",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.5,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "torrent.search.revolutionv2",
+        "label": "Torrent Search Revolution V2",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.ruijie.wifim",
+        "label": "WiFi魔盒",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.sangfor.atrust",
+        "label": "aTrust",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "app.eduroam.geteduroam",
+        "label": "geteduroam",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.chinamobile.mcloud",
+        "label": "中国移动云盘",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.miui.themestore",
+        "label": "主题商店",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.jf.wifihelper",
+        "label": "亿点连接",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.miui.virtualsim",
+        "label": "全球上网",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.miui.newhome",
+        "label": "内容中心",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": false,
+        "last_used": ""
+      },
+      {
+        "package": "cn.cyberIdentity.certification",
+        "label": "国家网络身份认证",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.miui.cleanmaster",
+        "label": "垃圾清理",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": false,
+        "last_used": ""
+      },
+      {
+        "package": "io.wallpaperengine.weclient",
+        "label": "壁纸引擎",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.miui.weather2",
+        "label": "天气",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.quark.browser",
+        "label": "夸克",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.miui.greenguard",
+        "label": "家人守护",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": false,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "cn.wps.moffice_eng.xiaomi.lite",
+        "label": "小米文档阅读器（WPS定制）",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": false,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.mfashiongallery.emag",
+        "label": "小米画报",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.7,
+        "is_third_party": true,
+        "has_launcher": false,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.miui.mediaeditor",
+        "label": "小米相册-编辑",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": false,
+        "last_used": ""
+      },
+      {
+        "package": "com.miui.screenrecorder",
+        "label": "屏幕录制",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": false,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.xiaomi.market",
+        "label": "应用商店",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": false,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.android.soundrecorder",
+        "label": "录音机",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.8,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.miui.securitymanager",
+        "label": "手机管家",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.miui.compass",
+        "label": "指南针",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.google.android.documentsui",
+        "label": "文件",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": false,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.android.fileexplorer",
+        "label": "文件管理",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.6,
+        "is_third_party": false,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.android.deskclock",
+        "label": "时钟",
+        "daily_minutes": 0.0,
+        "yearly_hours": 1.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.google.ar.lens",
+        "label": "智能镜头",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.Twilight.app",
+        "label": "暮光",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.miui.miservice",
+        "label": "服务与反馈",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "hello.litiaotiao.app",
+        "label": "李跳跳",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.miui.findmy",
+        "label": "查找设备",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.android.browser",
+        "label": "浏览器",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": false,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "cn.i4.mobile",
+        "label": "爱思助手",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.baidu.netdisk",
+        "label": "百度网盘",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.1,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.baidu.input_mi",
+        "label": "百度输入法小米版",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": false,
+        "last_used": ""
+      },
+      {
+        "package": "cn.poco.jane",
+        "label": "简拼",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.miui.securityadd",
+        "label": "系统服务组件",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": false,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.xiaomi.mibrain.speech",
+        "label": "系统语音引擎",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": false,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "cn.tools123.nettools",
+        "label": "网络工具",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.miui.calculator",
+        "label": "计算器",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "com.iflytek.inputmethod",
+        "label": "讯飞输入法",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": "1970-01-01 08:00:00"
+      },
+      {
+        "package": "com.coolapk.market",
+        "label": "酷安",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      },
+      {
+        "package": "net.windcloud.explorer",
+        "label": "风云格式工厂",
+        "daily_minutes": 0.0,
+        "yearly_hours": 0.0,
+        "is_third_party": true,
+        "has_launcher": true,
+        "last_used": ""
+      }
+    ],
+    "未分类": []
+  }
+}
