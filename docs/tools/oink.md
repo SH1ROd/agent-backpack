@@ -109,6 +109,9 @@ msiexec /i $msi /L*v "$env:TEMP\oink-install.log"
 | 数字小键盘异常 | 检查 NumLock 状态、物理端与远端输入差异 | [oink#122](https://github.com/oinkvm/oink/issues/122) |
 | VPN / 跨网配对失败 | 检查局域网优先路由与防火墙规则；仅实际走 VPN 时再查 MTU，不预先修改系统 MTU | [oink#117](https://github.com/oinkvm/oink/issues/117) |
 | 启动 / 升级异常 | 查看 MSI 安装日志、后台服务与残留进程 | [v0.3.7 Release](https://github.com/oinkvm/oink/releases/tag/v0.3.7) |
+| 剪贴板 / 文件拖拽失效，键鼠正常 | 查 `oink.*.log` 是否出现 `native clipboard read timed out`（`bytes_received=0`）和 `dnd: cross-device drag preparation failed`；核对候选地址里是否包含对端已失效的局域网 IP；Clash / VPN 的 TUN 会把失效 IP 的 TCP 连接伪装成成功，导致 Oink 卡在 TLS。关闭 TUN，或把局域网段加入 TUN 绕过列表后重启 Oink | 本机 2026-12-10 实例；[oink#117](https://github.com/oinkvm/oink/issues/117) |
+
+**2026-12-10 本机实例**：对端笔记本的一个旧局域网地址（`192.168.50.x`）已失效，但仍被 Oink 作为候选地址；本机 Clash Verge 开启 TUN 后，该地址的 TCP 连接被 TUN 本地接住，Oink 一直卡在 TLS 握手。日志表现为剪贴板读取 5 秒超时（`bytes_received=0`）、拖拽 `reason=Cancelled`，而键鼠控制通道仍可用。关闭 TUN 并重启 Oink 后，Oink 改走当前地址（`192.168.50.y`），剪贴板与拖拽恢复正常。结论：TUN 环境下先排除失效的对端地址，或为局域网段配置 TUN 绕过，再排查 Oink 本身。
 
 ---
 
