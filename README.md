@@ -2,7 +2,7 @@
 
 > Your portable AI agent toolkit. Build once, carry everywhere.
 
-中文名：**AI 智能体背包** —— 面向 Windows 的个人 AI 能力与环境恢复入口。
+中文名：**AI 智能体背包** —— 面向 Windows 的个人 AI 能力与环境恢复入口，并附带 Ubuntu 新机环境配置攻略。
 
 Agent Backpack 是一个**公开引导层 + 私有能力索引 + 适配执行层**的项目。它本身不保存任何私人凭据，而是帮助你在新电脑上：
 
@@ -88,6 +88,7 @@ agent-backpack/
 │   ├── private-resources.md
 │   ├── security.md
 │   ├── troubleshooting.md
+│   ├── guides/                   # Ubuntu / Windows 新机环境配置攻略
 │   ├── tools/                    # Windows 常用工具新机适配指南
 │   └── windows-notes/            # Windows 小问题经验记录
 ├── tests/
@@ -145,6 +146,17 @@ agent-backpack/
 
 ---
 
+## 新机环境配置攻略（Ubuntu / Windows）
+
+新电脑恢复 AI 编程环境（Node.js + Claude Code + CC Switch + DeepSeek）及 Ubuntu Git / GitHub 首次配置：
+
+- [攻略索引](docs/guides/README.md)
+- **Ubuntu**：[快速配置清单](docs/guides/ubuntu/quick-start.md) · [完整攻略](docs/guides/ubuntu/claude-code-deepseek.md) · [Git & GitHub 首次配置](docs/guides/ubuntu/git-github.md)
+- **Windows**：[完整攻略](docs/guides/windows/claude-code-deepseek.md)
+- [DeepSeek settings.json 模板](docs/guides/settings/deepseek-settings.example.json)（仅含占位密钥）
+
+---
+
 ## Windows 工具适配指南
 
 记录个人日常 Windows 工具的新机快速安装、校验、共存配置与验收清单：
@@ -181,6 +193,7 @@ agent-backpack/
 ## 平台
 
 - 首选 Windows 10/11，最低 Windows PowerShell 5.1。
+- Ubuntu 新机配置（Git / GitHub / Node.js / Claude Code / DeepSeek）见 [新机环境配置攻略](docs/guides/README.md)；本仓库的管理脚本仍以 Windows PowerShell 5.1 为目标环境。
 - PowerShell 7 推荐但不是前置条件；检测到 `pwsh` 仅作报告，不自动安装。
 - PowerShell 7 的安装方式、以及 Claude Code / Codex 实际使用哪个 shell，见 [docs/powershell-7.md](docs/powershell-7.md)。
 - 脚本不修改系统全局设置、注册表、环境变量、防火墙或执行策略。
