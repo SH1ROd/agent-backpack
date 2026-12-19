@@ -134,6 +134,7 @@ agent-backpack/
 记录个人日常 Windows 工具的新机快速安装、校验、共存配置与验收清单：
 
 - [Oink 双 Windows 协同适配指南](docs/tools/oink.md)
+- [搜狗输入法自定义短语：时间戳快捷输入](docs/tools/sogou-input-method.md)
 
 ---
 
