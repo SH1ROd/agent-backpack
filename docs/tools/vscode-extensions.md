@@ -54,5 +54,5 @@ code --extensions-dir "$env:VSCODE_EXTENSIONS" --install-extension rjwang.vscode
 
 #### 注意
 
-- 本机同时还安装了原版 `cweijan.vscode-office@4.1.8`。两者都提供 Office 预览能力；如果以后出现菜单重复或冲突，可考虑只保留 `rjwang.vscode-office-enhanced`（待实际验证）。
+- 本机曾同时安装原版 `cweijan.vscode-office@4.1.8`；2026-12-19 已卸载原版，仅保留 `rjwang.vscode-office-enhanced`，避免两个 Office 预览扩展重复注册。
 - 卸载：`code --uninstall-extension rjwang.vscode-office-enhanced`。
