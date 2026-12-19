@@ -34,5 +34,6 @@ YYYY-MM-DD-简短主题.md
 
 ## 目录
 
+- [2026-12-19 Oink 与小米电脑管家剪贴板同步冲突导致截图重复、Claude Code 粘贴失败](2026-12-19-clipboard-duplicate-paste.md)
 - [2026-12-04 ChatGPT Android Remote 入口缺失，更新手机 App 后恢复](2026-12-04-chatgpt-android-remote.md)
 - [2026-11-28 Windows 11 25H2 更新后右键菜单恢复为新样式（已解决）](2026-11-28-windows11-context-menu.md)
