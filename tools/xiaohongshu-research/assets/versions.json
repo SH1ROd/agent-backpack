@@ -1,0 +1,21 @@
+{
+  "skill_version": "1.0.0",
+  "created_at": "2026-12-08 17:09:02",
+  "last_verified_at": "2026-12-08 17:34:00",
+  "timezone": "Asia/Shanghai",
+  "validated_platform": "Windows x64",
+  "mcp": {
+    "base_commit": "795641f9ef051d8514b0ded54caf5a1658ce01b2",
+    "patch_sha256": "749e7cef205a4b286c71ad2e2f9d8d4aca2999ada8308b2f40eda88f7d178a1d",
+    "binary_sha256": "2f37a2dc41376d02d1ef9f075afe2f252059e5dcb8a2da1bfaaf0e28ac4029ec",
+    "binary_name": "xiaohongshu-mcp-login-fix3.exe"
+  },
+  "ego": {
+    "browser_version": "0.6.4.31",
+    "guide_version": "2.2.1",
+    "official_site": "https://lite.ego.app/"
+  },
+  "upstream": "https://github.com/xpzouying/xiaohongshu-mcp",
+  "upstream_release": "v2.8.0",
+  "validation_scope": "Original routes and login patch live-tested; portable packaging helpers separately tested offline, no second physical computer claimed"
+}

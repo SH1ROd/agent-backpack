@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bilibili Research Toolkit — 原理、架构与评论拉取图解</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --surface: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --subtle: #64748b;
+    --border: #e2e8f0;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --violet: #7c3aed;
+    --violet-soft: #f5f3ff;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+    color: #fff;
+    padding: 44px 20px 52px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .hero h1 { margin: 0 0 10px; font-size: 1.9rem; letter-spacing: -0.02em; }
+  .hero p { margin: 0; max-width: 780px; color: #cbd5e1; font-size: 1rem; }
+  .hero-pills { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    color: #f8fafc;
+  }
+  main { margin-top: -24px; padding-bottom: 64px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 1.28rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 0.88rem;
+    font-weight: 800;
+  }
+  h3 { margin: 18px 0 8px; font-size: 1.02rem; }
+  .lead { color: var(--muted); margin: 0 0 18px; font-size: 0.96rem; }
+  .svg-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    overflow-x: auto;
+    margin: 14px 0 16px;
+  }
+  .svg-box svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .mini-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: var(--surface);
+  }
+  .mini-card.ok { border-color: #a7f3d0; background: var(--emerald-soft); }
+  .mini-card.warn { border-color: #fde68a; background: var(--amber-soft); }
+  .mini-card.info { border-color: #bfdbfe; background: var(--blue-soft); }
+  .mini-card.limit { border-color: #fecdd3; background: var(--rose-soft); }
+  .mini-title { font-weight: 700; font-size: 0.96rem; margin-bottom: 6px; }
+  .mini-card ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; color: var(--muted); }
+  .mini-card li { margin-bottom: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin: 12px 0;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { background: var(--surface); font-weight: 700; color: var(--text); }
+  .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tag-ok { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #a7f3d0; }
+  .tag-warn { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+  .tag-no { background: var(--rose-soft); color: var(--rose); border: 1px solid #fecdd3; }
+  .tag-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+    background: #eef2ff;
+    color: #1e3a8a;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.85em;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 14px 16px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  details {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    background: var(--surface);
+  }
+  summary { cursor: pointer; font-weight: 700; font-size: 0.92rem; color: var(--blue); }
+  .callout {
+    border-left: 4px solid var(--blue);
+    background: var(--blue-soft);
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+  footer { text-align: center; color: var(--subtle); font-size: 0.84rem; padding-top: 10px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Bilibili Research Toolkit — 图解实现原理</h1>
+    <p>面向开源新品发现、视频内容提取与本地富文本归档的轻量级研究工具。一页看懂：需不需要登录、WBI 签名与检索如何实现、评论与楼中楼当前拉到哪一层。</p>
+    <div class="hero-pills">
+      <span class="hero-pill">默认免登录匿名可用</span>
+      <span class="hero-pill">Python 标准库零强制依赖</span>
+      <span class="hero-pill">WBI 动态签名 + 多路扩展检索</span>
+      <span class="hero-pill">JSON / Markdown / RichDoc MDX / 离线 HTML</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Section 1: Login & Auth -->
+  <section class="card">
+    <h2><span class="sec-num">1</span>需要登录 B 站账号吗？匿名 vs 登录能力边界</h2>
+    <p class="lead"><strong>简短结论：默认不需要登录即可直接搜视频、拉元数据、抽简介/外链和首页热评；但 B 站对「在线字幕」和「完整评论分页」有服务端登录门槛。</strong></p>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 960 280" width="960" height="280" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+          </marker>
+        </defs>
+        <!-- Left box: Client -->
+        <rect x="16" y="88" width="180" height="104" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="106" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">BilibiliClient</text>
+        <text x="106" y="146" text-anchor="middle" font-size="12" fill="#475569">默认匿名自动拿 buvid3</text>
+        <text x="106" y="166" text-anchor="middle" font-size="12" fill="#475569">可选本地 Cookie 解锁</text>
+
+        <!-- Arrows -->
+        <line x1="196" y1="115" x2="270" y2="70" stroke="#059669" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="196" y1="165" x2="270" y2="205" stroke="#d97706" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- Top path: Anonymous -->
+        <rect x="278" y="16" width="664" height="114" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+        <text x="298" y="42" font-size="14" font-weight="700" fill="#065f46">模式 A：纯匿名模式（默认，零配置）</text>
+        <rect x="298" y="54" width="148" height="60" rx="8" fill="#fff" stroke="#a7f3d0"/>
+        <text x="372" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">多策略搜索</text>
+        <text x="372" y="96" text-anchor="middle" font-size="11" fill="#475569">WBI 签名 + 去重评分</text>
+
+        <rect x="460" y="54" width="148" height="60" rx="8" fill="#fff" stroke="#a7f3d0"/>
+        <text x="534" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">元数据 &amp; 外链</text>
+        <text x="534" y="96" text-anchor="middle" font-size="11" fill="#475569">简介/标签/GitHub 链接</text>
+
+        <rect x="622" y="54" width="148" height="60" rx="8" fill="#fff" stroke="#fde68a"/>
+        <text x="696" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">首页部分热评</text>
+        <text x="696" y="96" text-anchor="middle" font-size="11" fill="#78350f">置顶 + 约 3~4 条主评</text>
+
+        <rect x="784" y="54" width="142" height="60" rx="8" fill="#fff" stroke="#a7f3d0"/>
+        <text x="855" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">本地 ASR / 截帧</text>
+        <text x="855" y="96" text-anchor="middle" font-size="11" fill="#475569">yt-dlp + Whisper</text>
+
+        <!-- Bottom path: Cookie -->
+        <rect x="278" y="150" width="664" height="114" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+        <text x="298" y="176" font-size="14" font-weight="700" fill="#92400e">模式 B：可选本地 Cookie 模式（--cookies-file / --cookies-from-browser）</text>
+        <rect x="298" y="188" width="198" height="60" rx="8" fill="#fff" stroke="#fde68a"/>
+        <text x="397" y="211" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">解锁在线 CC / AI 字幕</text>
+        <text x="397" y="230" text-anchor="middle" font-size="11" fill="#475569">/x/player/wbi/v2 需 SESSDATA</text>
+
+        <rect x="510" y="188" width="204" height="60" rx="8" fill="#fff" stroke="#fde68a"/>
+        <text x="612" y="211" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">解锁更多评论与翻页</text>
+        <text x="612" y="230" text-anchor="middle" font-size="11" fill="#475569">绕过匿名截断，拉取 20+ 条</text>
+
+        <rect x="728" y="188" width="198" height="60" rx="8" fill="#fff" stroke="#fde68a"/>
+        <text x="827" y="211" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">更低风控概率</text>
+        <text x="827" y="230" text-anchor="middle" font-size="11" fill="#475569">连续多词搜索更少 v_voucher</text>
+      </svg>
+    </div>
+
+    <div class="callout">
+      <strong>安全红线</strong>：即便启用 Cookie 模式，工具也只从本机忽略路径读取或经 <code>yt-dlp</code> 临时导出到内存后立刻销毁临时文件，<strong>绝不要求你粘贴 Cookie 到聊天窗口，也绝不把 Cookie 写入日志或公开仓库</strong>。
+    </div>
+  </section>
+
+  <!-- Section 2: How it works -->
+  <section class="card">
+    <h2><span class="sec-num">2</span>核心实现方式：不靠无头浏览器，纯 API + WBI 签名流水线</h2>
+    <p class="lead">整个工具的核心检索、解析、提取与渲染全部使用 <strong>Python 3.12 标准库</strong>（<code>urllib.request</code> / <code>http.cookiejar</code> / <code>hashlib</code> / <code>gzip</code>），仅在开启 <code>--asr</code> 或 <code>--keyframes</code> 时调用本机已安装的 <code>yt-dlp</code> / <code>ffmpeg</code> / <code>faster-whisper</code>。</p>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 960 220" width="960" height="220" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          </marker>
+        </defs>
+        <!-- Step 1 -->
+        <rect x="14" y="34" width="166" height="148" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+        <text x="97" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">① 语义/同义词扩展</text>
+        <text x="97" y="84" text-anchor="middle" font-size="11" fill="#334155">种子词 + 同义词簇</text>
+        <text x="97" y="104" text-anchor="middle" font-size="11" fill="#334155">+ 开源修饰词</text>
+        <text x="97" y="124" text-anchor="middle" font-size="11" fill="#475569">（开源/GitHub/自研）</text>
+        <text x="97" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">search.py</text>
+
+        <line x1="180" y1="108" x2="206" y2="108" stroke="#2563eb" stroke-width="2" marker-end="url(#arr2)"/>
+
+        <!-- Step 2 -->
+        <rect x="212" y="34" width="172" height="148" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+        <text x="298" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">② WBI 动态签名请求</text>
+        <text x="298" y="84" text-anchor="middle" font-size="11" fill="#334155">1. 自动拿 buvid3</text>
+        <text x="298" y="104" text-anchor="middle" font-size="11" fill="#334155">2. nav 接口拿双 key</text>
+        <text x="298" y="124" text-anchor="middle" font-size="11" fill="#334155">3. %20 编码算 w_rid</text>
+        <text x="298" y="144" text-anchor="middle" font-size="11" fill="#475569">4. 1.2s 限流 + 风控识别</text>
+        <text x="298" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">wbi.py</text>
+
+        <line x1="384" y1="108" x2="410" y2="108" stroke="#2563eb" stroke-width="2" marker-end="url(#arr2)"/>
+
+        <!-- Step 3 -->
+        <rect x="416" y="34" width="166" height="148" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+        <text x="499" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">③ 去重与新品评分</text>
+        <text x="499" y="84" text-anchor="middle" font-size="11" fill="#334155">多排序按 bvid 去重</text>
+        <text x="499" y="104" text-anchor="middle" font-size="11" fill="#334155">开源信号 + 收藏率加权</text>
+        <text x="499" y="124" text-anchor="middle" font-size="11" fill="#334155">小众新品甜区加分</text>
+        <text x="499" y="144" text-anchor="middle" font-size="11" fill="#475569">营销/代写词降权</text>
+        <text x="499" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">search.py</text>
+
+        <line x1="582" y1="108" x2="608" y2="108" stroke="#2563eb" stroke-width="2" marker-end="url(#arr2)"/>
+
+        <!-- Step 4 -->
+        <rect x="614" y="34" width="164" height="148" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+        <text x="696" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">④ 视频深度提取</text>
+        <text x="696" y="84" text-anchor="middle" font-size="11" fill="#334155">元数据 + 标签 + 简介</text>
+        <text x="696" y="104" text-anchor="middle" font-size="11" fill="#334155">正则抽 GitHub 外链</text>
+        <text x="696" y="124" text-anchor="middle" font-size="11" fill="#334155">置顶 &amp; 首页热评</text>
+        <text x="696" y="144" text-anchor="middle" font-size="11" fill="#475569">字幕 / 本地ASR / 截帧</text>
+        <text x="696" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">extract.py</text>
+
+        <line x1="778" y1="108" x2="804" y2="108" stroke="#2563eb" stroke-width="2" marker-end="url(#arr2)"/>
+
+        <!-- Step 5 -->
+        <rect x="810" y="34" width="138" height="148" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+        <text x="879" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">⑤ 四形态归档</text>
+        <text x="879" y="86" text-anchor="middle" font-size="11" fill="#334155">archive.json</text>
+        <text x="879" y="106" text-anchor="middle" font-size="11" fill="#334155">context.md (AI)</text>
+        <text x="879" y="126" text-anchor="middle" font-size="11" fill="#334155">report.mdx</text>
+        <text x="879" y="146" text-anchor="middle" font-size="11" fill="#334155">report.html (离线)</text>
+        <text x="879" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">render.py</text>
+      </svg>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>模块</th>
+          <th>调用的 B 站接口 / 本地工具</th>
+          <th>作用与关键细节</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>匿名指纹</td>
+          <td><code>bilibili.com</code> + <code>/x/frontend/finger/spi</code></td>
+          <td>免登录自动生成 <code>buvid3</code> / <code>buvid4</code>，防止接口直接拒访。</td>
+        </tr>
+        <tr>
+          <td>WBI 签名</td>
+          <td><code>/x/web-interface/nav</code></td>
+          <td>提取 <code>img_url</code> 与 <code>sub_url</code> 文件名，按 64 位映射表重排取前 32 位作 <code>mixin_key</code>；所有参数按 key 排序、空格严格按 <code>%20</code> 编码后算 <code>MD5(query + mixin_key)</code> 得到 <code>w_rid</code>。</td>
+        </tr>
+        <tr>
+          <td>多策略检索</td>
+          <td><code>/x/web-interface/wbi/search/type</code></td>
+          <td>合并 <code>totalrank</code>（综合）与 <code>pubdate</code>（最新）等排序，显式检测 <code>v_voucher</code> 风控返回。</td>
+        </tr>
+        <tr>
+          <td>详情与标签</td>
+          <td><code>/x/web-interface/view</code> + <code>/x/tag/archive/tags</code></td>
+          <td>拿完整简介、UP 主、分 P、播放/收藏/评论数与完整标签，并用正则自动提取 GitHub / Gitee / 文档链接。</td>
+        </tr>
+        <tr>
+          <td>口播提取</td>
+          <td><code>/x/player/wbi/v2</code> → <code>yt-dlp</code> + <code>faster-whisper</code></td>
+          <td>三层降级：优先抓在线字幕；无字幕且传 <code>--asr</code> 时下音频本地转写；否则明确标注未转写。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 3: Comments Deep Dive -->
+  <section class="card">
+    <h2><span class="sec-num">3</span>评论区和回复是怎么拉取的？有没有全拉取？</h2>
+    <p class="lead"><strong>直说结论：目前<u>没有</u>全拉取，也<u>没有</u>展开楼中楼二级回复。当前只拉取了「置顶评论 + 热度第 1 页主评论」，目的是优先捞出 UP 主置顶的 GitHub 链接和最高赞用户痛点，同时避免匿名高频翻页触发 B 站风控。</strong></p>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 960 300" width="960" height="300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+        <!-- Root -->
+        <rect x="20" y="20" width="230" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="135" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">视频评论区 (oid = aid)</text>
+        <text x="135" y="64" text-anchor="middle" font-size="11" fill="#475569">/x/v2/reply/main (mode=3 热度)</text>
+
+        <!-- Branch lines -->
+        <path d="M 135 78 L 135 245" stroke="#94a3b8" stroke-width="2" fill="none"/>
+        <line x1="135" y1="115" x2="220" y2="115" stroke="#10b981" stroke-width="2"/>
+        <line x1="135" y1="180" x2="220" y2="180" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="135" y1="245" x2="220" y2="245" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,4"/>
+
+        <!-- Layer 1: Pinned -->
+        <rect x="220" y="88" width="330" height="54" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+        <text x="236" y="111" font-size="13" font-weight="700" fill="#065f46">✅ 置顶评论（data.top.upper）</text>
+        <text x="236" y="130" font-size="11" fill="#334155">已拉取！自动标 is_pinned=true 并提取其中 GitHub 链接</text>
+
+        <!-- Layer 2: Page 1 main replies -->
+        <rect x="220" y="153" width="330" height="54" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+        <text x="236" y="176" font-size="13" font-weight="700" fill="#92400e">⚠️ 第 1 页热门主评论（next=0）</text>
+        <text x="236" y="195" font-size="11" fill="#334155">已拉取（上限 max_comments），但匿名时 B 站只给 2~4 条</text>
+
+        <!-- Layer 3: Next pages -->
+        <rect x="220" y="218" width="330" height="54" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <text x="236" y="241" font-size="13" font-weight="700" fill="#9f1239">❌ 第 2 页及以后主评论（cursor.next 翻页）</text>
+        <text x="236" y="260" font-size="11" fill="#475569">当前未翻页（需按 cursor.next 循环请求，建议配合登录态）</text>
+
+        <!-- Sub-replies box -->
+        <line x1="550" y1="180" x2="610" y2="180" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,4"/>
+        <rect x="610" y="130" width="330" height="106" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <text x="626" y="156" font-size="13" font-weight="700" fill="#9f1239">❌ 楼中楼二级回复（子评论）</text>
+        <text x="626" y="178" font-size="11" fill="#334155">当前未展开！</text>
+        <text x="626" y="198" font-size="11" fill="#475569">需对每条主评单独请求：</text>
+        <text x="626" y="218" font-size="11" font-family="Consolas, monospace" fill="#9f1239">/x/v2/reply/reply?root=&lt;rpid&gt;</text>
+      </svg>
+    </div>
+
+    <div class="grid-2">
+      <div class="mini-card info">
+        <div class="mini-title">当前实际拉取逻辑（extract.py）</div>
+        <ul>
+          <li>首选 <code>/x/v2/reply/main?type=1&amp;oid=&lt;aid&gt;&amp;mode=3&amp;next=0</code>（按热度排序）。</li>
+          <li>如果主接口失败，自动降级到旧接口 <code>/x/v2/reply?sort=2&amp;pn=1</code>。</li>
+          <li>先提取 UP 主置顶评论（<code>top.upper</code>），再顺序提取 <code>replies</code> 列表，按 <code>rpid</code> 去重。</li>
+          <li>每条评论都会过一遍链接提取器，把评论区藏着的 GitHub/Gitee 地址自动归入项目外链。</li>
+        </ul>
+      </div>
+      <div class="mini-card warn">
+        <div class="mini-title">为什么刚才实测很多视频只有 3~4 条评论？</div>
+        <ul>
+          <li><strong>原因 1（服务端匿名截断）</strong>：不带 <code>SESSDATA</code> 时，B 站服务端对 <code>reply/main</code> 会强制只返回置顶 + 2~3 条热评。</li>
+          <li><strong>原因 2（只抓第 1 页）</strong>：目前没有按 <code>data.cursor.next</code> 翻下一页。</li>
+          <li><strong>原因 3（未展开楼中楼）</strong>：主评对象里自带的预览 <code>replies</code> 和 <code>/x/v2/reply/reply</code> 二级分页目前还没采集。</li>
+        </ul>
+      </div>
+    </div>
+
+    <details>
+      <summary>如果你想升级为「多页评论 + 楼中楼全拉取」，改动点在哪里？</summary>
+      <ol style="font-size:0.9rem; color:#334155; padding-left:20px; margin-top:10px;">
+        <li><strong>翻页拉更多主评论</strong>：读取 <code>data.cursor.next</code> 和 <code>data.cursor.is_end</code>，循环请求 <code>/x/v2/reply/main</code>（需传 <code>--cookies-from-browser</code> 或 <code>--cookies-file</code>，并保留 1.2s+ 请求间隔防风控），通过参数如 <code>--comment-pages 5</code> 控制深度。</li>
+        <li><strong>拉取楼中楼二级回复</strong>：
+          <ul>
+            <li>轻量方式：直接先收下主评论对象里附带的前 3 条热门子回复（零额外请求！）；</li>
+            <li>完整方式：加 <code>--include-subreplies</code> 参数，对 <code>rcount &gt; 0</code> 的主评论按 <code>rpid</code> 分页调用 <code>/x/v2/reply/reply?type=1&amp;oid=&lt;aid&gt;&amp;root=&lt;rpid&gt;&amp;pn=1&amp;ps=20</code>。</li>
+          </ul>
+        </li>
+      </ol>
+    </details>
+  </section>
+
+  <footer>
+    agent-backpack · tools/bilibili-research · 纯离线单文件图解文档（无外部 CDN 依赖）
+  </footer>
+
+</main>
+</body>
+</html>

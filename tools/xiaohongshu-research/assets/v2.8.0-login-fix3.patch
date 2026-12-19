@@ -1,0 +1,480 @@
+diff --git a/login_qrcode_integration_test.go b/login_qrcode_integration_test.go
+index f8eb690..f43d01a 100644
+--- a/login_qrcode_integration_test.go
++++ b/login_qrcode_integration_test.go
+@@ -18,7 +18,7 @@ import (
+ 	"github.com/xpzouying/xiaohongshu-mcp/configs"
+ )
+ 
+-func TestLoginQrcodeClosesBrowserOnNavigationPanic(t *testing.T) {
++func TestLoginQrcodeClosesBrowserOnNavigationError(t *testing.T) {
+ 	// 首次下载浏览器的时间不计入取码超时。
+ 	_, err := browser.EnsureBrowser()
+ 	require.NoError(t, err)
+@@ -44,7 +44,9 @@ func TestLoginQrcodeClosesBrowserOnNavigationPanic(t *testing.T) {
+ 
+ 	ctx, cancel := context.WithTimeout(t.Context(), 20*time.Second)
+ 	defer cancel()
+-	require.Panics(t, func() { NewXiaohongshuService().GetLoginQrcode(ctx) })
++	var loginErr error
++	require.NotPanics(t, func() { _, loginErr = NewXiaohongshuService().GetLoginQrcode(ctx) })
++	require.Error(t, loginErr)
+ 	require.True(t, sawNavigation.Load())
+ 	// rod 在浏览器退出后才删除 profile。
+ 	_, err = os.Lstat(profileDir)
+diff --git a/login_session.go b/login_session.go
+index 0d6722a..c75244b 100644
+--- a/login_session.go
++++ b/login_session.go
+@@ -1,6 +1,11 @@
+ package main
+ 
+-import "sync"
++import (
++	"sync"
++	"time"
++
++	"github.com/go-rod/rod"
++)
+ 
+ // loginSessions 管理「已发出二维码、还在等扫码」的登录会话。
+ //
+@@ -8,9 +13,11 @@ import "sync"
+ // 但没有任何东西拦着重复调用，于是每调一次就多一个浏览器活到超时为止。
+ // 这里的约束是：同一时刻只保留一个待扫码会话，开新的就把旧的关掉。
+ type loginSessions struct {
+-	mu     sync.Mutex
+-	seq    uint64
+-	cancel func()
++	mu      sync.Mutex
++	seq     uint64
++	cancel  func()
++	page    *rod.Page
++	expires time.Time
+ }
+ 
+ // start 结束上一个待扫码会话（如果有），登记新的，返回本次会话的序号。
+@@ -21,6 +28,7 @@ func (l *loginSessions) start(cancel func()) uint64 {
+ 	l.seq++
+ 	seq := l.seq
+ 	l.cancel = cancel
++	l.page = nil
+ 	l.mu.Unlock()
+ 
+ 	// 放到锁外调用：取消动作会触发对方 goroutine 的收尾，避免相互等待
+@@ -38,5 +46,25 @@ func (l *loginSessions) finish(seq uint64) {
+ 
+ 	if l.seq == seq {
+ 		l.cancel = nil
++		l.page = nil
++	}
++}
++
++func (l *loginSessions) attachPage(seq uint64, page *rod.Page, expires time.Time) {
++	l.mu.Lock()
++	defer l.mu.Unlock()
++	if l.seq == seq && l.cancel != nil {
++		l.page = page
++		l.expires = expires
++	}
++}
++
++func (l *loginSessions) pendingPage() (*rod.Page, time.Duration) {
++	l.mu.Lock()
++	defer l.mu.Unlock()
++	remaining := time.Until(l.expires)
++	if l.cancel == nil || remaining <= 0 {
++		return nil, 0
+ 	}
++	return l.page, remaining
+ }
+diff --git a/login_session_test.go b/login_session_test.go
+index 47d79c5..17562ab 100644
+--- a/login_session_test.go
++++ b/login_session_test.go
+@@ -3,10 +3,35 @@ package main
+ import (
+ 	"sync"
+ 	"testing"
++	"time"
+ 
++	"github.com/go-rod/rod"
+ 	"github.com/stretchr/testify/assert"
+ )
+ 
++func TestPendingLoginPageLifecycle(t *testing.T) {
++	var l loginSessions
++	first := &rod.Page{}
++	second := &rod.Page{}
++	one := l.start(func() {})
++	l.attachPage(one, first, time.Now().Add(time.Minute))
++	page, remaining := l.pendingPage()
++	assert.Same(t, first, page)
++	assert.Positive(t, remaining)
++	two := l.start(func() {})
++	l.attachPage(two, second, time.Now().Add(time.Minute))
++	l.finish(one)
++	page, _ = l.pendingPage()
++	assert.Same(t, second, page, "旧会话结束不能清掉正在验证的新页面")
++	l.finish(two)
++	page, _ = l.pendingPage()
++	assert.Nil(t, page)
++	three := l.start(func() {})
++	l.attachPage(three, first, time.Now().Add(-time.Second))
++	page, _ = l.pendingPage()
++	assert.Nil(t, page, "过期会话不能继续复用")
++}
++
+ // TestLoginSessions 固定「同一时刻只保留一个待扫码会话」这条约束。
+ //
+ // 这是浏览器不再堆积的依据：每个待扫码会话都占着一个浏览器活到超时为止，
+diff --git a/mcp_handlers.go b/mcp_handlers.go
+index 21d2d7c..59ecda3 100644
+--- a/mcp_handlers.go
++++ b/mcp_handlers.go
+@@ -86,8 +86,12 @@ func (s *AppServer) handleGetLoginQrcode(ctx context.Context) *MCPToolResult {
+ 	}()
+ 
+ 	// 已登录：文本 + 图片
++	prompt := "请用小红书 App 在 " + deadline + " 前扫码登录 👇"
++	if result.Stage == "security_verification" {
++		prompt = "当前为平台安全验证，请用已登录本账号的小红书 App 扫码验证身份（页面二维码约1分钟有效）。完成后再次获取二维码将复用同一浏览器会话，不会绕过验证。"
++	}
+ 	contents := []MCPContent{
+-		{Type: "text", Text: "请用小红书 App 在 " + deadline + " 前扫码登录 👇"},
++		{Type: "text", Text: prompt},
+ 		{
+ 			Type:     "image",
+ 			MimeType: "image/png",
+diff --git a/service.go b/service.go
+index d0643ac..fd9c081 100644
+--- a/service.go
++++ b/service.go
+@@ -54,6 +54,7 @@ type LoginQrcodeResponse struct {
+ 	Timeout    string `json:"timeout"`
+ 	IsLoggedIn bool   `json:"is_logged_in"`
+ 	Img        string `json:"img,omitempty"`
++	Stage      string `json:"stage,omitempty"`
+ }
+ 
+ // PublishResponse 发布响应
+@@ -140,6 +141,19 @@ func (s *XiaohongshuService) CheckLoginStatus(ctx context.Context) (*LoginStatus
+ 
+ // GetLoginQrcode 获取登录的扫码二维码
+ func (s *XiaohongshuService) GetLoginQrcode(ctx context.Context) (*LoginQrcodeResponse, error) {
++	// 安全验证可能完成后才出现登录码，继续读同一页面，避免丢失验证状态。
++	if page, remaining := s.logins.pendingPage(); page != nil {
++		action := xiaohongshu.NewLogin(page)
++		img, loggedIn, err := action.CurrentQrcodeImage(ctx)
++		if err != nil {
++			return nil, err
++		}
++		stage := action.QrcodeStage(ctx)
++		if stage == "security_verification" && remaining > time.Minute {
++			remaining = time.Minute
++		}
++		return &LoginQrcodeResponse{Img: img, IsLoggedIn: loggedIn, Stage: stage, Timeout: remaining.String()}, nil
++	}
+ 	b := newBrowser()
+ 	// 建页和取码都可能 panic。只有后台接手扫码后，才由它关闭浏览器。
+ 	handedOff := false
+@@ -157,7 +171,8 @@ func (s *XiaohongshuService) GetLoginQrcode(ctx context.Context) (*LoginQrcodeRe
+ 		return nil, err
+ 	}
+ 
+-	timeout := 4 * time.Minute
++	timeout := 10 * time.Minute
++	stage := loginAction.QrcodeStage(ctx)
+ 
+ 	if !loggedIn {
+ 		s.waitScanInBackground(loginAction, page, b.Close, timeout)
+@@ -165,10 +180,14 @@ func (s *XiaohongshuService) GetLoginQrcode(ctx context.Context) (*LoginQrcodeRe
+ 	}
+ 
+ 	return &LoginQrcodeResponse{
++		Stage: stage,
+ 		Timeout: func() string {
+ 			if loggedIn {
+ 				return "0s"
+ 			}
++			if stage == "security_verification" {
++				return time.Minute.String()
++			}
+ 			return timeout.String()
+ 		}(),
+ 		Img:        img,
+@@ -185,6 +204,7 @@ func (s *XiaohongshuService) waitScanInBackground(
+ ) {
+ 	ctxTimeout, cancel := context.WithTimeout(context.Background(), timeout)
+ 	seq := s.logins.start(cancel)
++	s.logins.attachPage(seq, page, time.Now().Add(timeout))
+ 	logrus.Infof("等待扫码登录，会话 #%d，超时 %s", seq, timeout)
+ 
+ 	go func() {
+diff --git a/xiaohongshu/login.go b/xiaohongshu/login.go
+index 67e002d..1ed8d72 100644
+--- a/xiaohongshu/login.go
++++ b/xiaohongshu/login.go
+@@ -3,9 +3,11 @@ package xiaohongshu
+ import (
+ 	"context"
+ 	"encoding/json"
++	"strings"
+ 	"time"
+ 
+ 	"github.com/go-rod/rod"
++	"github.com/go-rod/rod/lib/proto"
+ 	"github.com/pkg/errors"
+ )
+ 
+@@ -24,16 +26,7 @@ func (a *LoginAction) CheckLoginStatus(ctx context.Context) (bool, error) {
+ 
+ 	time.Sleep(1 * time.Second)
+ 
+-	exists, _, err := pp.Has(`.main-container .user .link-wrapper .channel`)
+-	if err != nil {
+-		return false, errors.Wrap(err, "check login status failed")
+-	}
+-
+-	if !exists {
+-		return false, errors.Wrap(err, "login status element not found")
+-	}
+-
+-	return true, nil
++	return a.isLoggedIn(ctx), nil
+ }
+ 
+ // CurrentUser 当前登录用户的基础信息。
+@@ -87,19 +80,50 @@ func (a *LoginAction) Login(ctx context.Context) error {
+ 	return nil
+ }
+ 
+-func (a *LoginAction) FetchQrcodeImage(ctx context.Context) (string, bool, error) {
++func (a *LoginAction) FetchQrcodeImage(ctx context.Context) (img string, loggedIn bool, err error) {
++	// 取码超时和用户扫码超时分别计算，缺节点不能一直等到HTTP断开。
++	ctx, cancel := context.WithTimeout(ctx, 25*time.Second)
++	defer cancel()
++	defer func() {
++		if err != nil {
++			saveLoginDiagnostic(a.page, err)
++		}
++	}()
+ 	pp := a.page.Context(ctx)
++	if err = pp.Navigate("https://www.xiaohongshu.com/explore"); err != nil {
++		return "", false, errors.Wrap(err, "open login page")
++	}
++	if err = pp.WaitLoad(); err != nil {
++		return "", false, errors.Wrap(err, "load login page")
++	}
++	return a.CurrentQrcodeImage(ctx)
++}
+ 
+-	// 导航到小红书首页，这会触发二维码弹窗
+-	pp.MustNavigate("https://www.xiaohongshu.com/explore").MustWaitLoad()
+-
+-	time.Sleep(2 * time.Second)
+-
+-	if exists, _, _ := pp.Has(".main-container .user .link-wrapper .channel"); exists {
++// CurrentQrcodeImage 复用待扫码页面，不重导航，不替换用户正在验证的会话。
++func (a *LoginAction) CurrentQrcodeImage(ctx context.Context) (img string, loggedIn bool, err error) {
++	defer func() {
++		if err != nil {
++			saveLoginDiagnostic(a.page, err)
++		}
++	}()
++	pp := a.page.Context(ctx).Timeout(10 * time.Second)
++	if a.isLoggedIn(ctx) {
+ 		return "", true, nil
+ 	}
+-
+-	src, err := pp.MustElement(".login-container .qrcode-img").Attribute("src")
++	// 验证完成可能回到游客首页，必须正常打开登录弹窗后再取码。
++	if exists, _, err := pp.Has(".login-container .qrcode-img, .qrcode-container .qrcode-img"); err == nil && !exists {
++		if exists, button, err := pp.Has("button#login-btn"); err == nil && exists {
++			if err := button.Click(proto.InputMouseButtonLeft, 1); err != nil {
++				return "", false, errors.Wrap(err, "open login dialog")
++			}
++		}
++	}
++	// 安全验证页的二维码不在普通登录弹窗内，但同样必须由用户扫码。
++	el, err := pp.Element(".login-container .qrcode-img, .qrcode-container .qrcode-img")
++	if err != nil {
++		return "", false, errors.Wrap(err, "wait for login QR element")
++	}
++	src, err := el.Attribute("src")
+ 	if err != nil {
+ 		return "", false, errors.Wrap(err, "get qrcode src failed")
+ 	}
+@@ -110,18 +134,38 @@ func (a *LoginAction) FetchQrcodeImage(ctx context.Context) (string, bool, error
+ 	return *src, false, nil
+ }
+ 
++func (a *LoginAction) QrcodeStage(ctx context.Context) string {
++	info, err := a.page.Context(ctx).Timeout(3 * time.Second).Info()
++	if err == nil && strings.Contains(info.URL, "/website-login/captcha") {
++		return "security_verification"
++	}
++	return "login"
++}
++
++// isLoggedIn accepts the original navigation marker or explicit non-guest page state.
++func (a *LoginAction) isLoggedIn(ctx context.Context) bool {
++	p := a.page.Context(ctx).Timeout(2 * time.Second)
++	if exists, _, err := p.Has(".main-container .user .link-wrapper .channel"); err == nil && exists {
++		return true
++	}
++	result, err := p.Eval(`() => {
++ const u = window.__INITIAL_STATE__ && window.__INITIAL_STATE__.user;
++ const info = u && u.userInfo && u.userInfo.value !== undefined ? u.userInfo.value : (u && u.userInfo);
++ return !!(info && info.guest === false && (info.userId || info.user_id));
++ }`)
++	return err == nil && result.Value.Bool()
++}
++
+ func (a *LoginAction) WaitForLogin(ctx context.Context) bool {
+-	pp := a.page.Context(ctx)
+ 	ticker := time.NewTicker(500 * time.Millisecond)
+ 	defer ticker.Stop()
+-
+ 	for {
+ 		select {
+ 		case <-ctx.Done():
++			saveLoginDiagnostic(a.page, ctx.Err())
+ 			return false
+ 		case <-ticker.C:
+-			el, err := pp.Element(".main-container .user .link-wrapper .channel")
+-			if err == nil && el != nil {
++			if a.isLoggedIn(ctx) {
+ 				return true
+ 			}
+ 		}
+diff --git a/xiaohongshu/login_diagnostic.go b/xiaohongshu/login_diagnostic.go
+new file mode 100644
+index 0000000..f957434
+--- /dev/null
++++ b/xiaohongshu/login_diagnostic.go
+@@ -0,0 +1,47 @@
++package xiaohongshu
++
++import (
++	"context"
++	"encoding/json"
++	"os"
++	"path/filepath"
++	"time"
++
++	"github.com/go-rod/rod"
++	"github.com/sirupsen/logrus"
++)
++
++// 仅在显式指定目录时留证，不切换有界面模式，不读取Cookie。
++func saveLoginDiagnostic(page *rod.Page, cause error) {
++	base := os.Getenv("XHS_LOGIN_DIAGNOSTICS")
++	if base == "" {
++		return
++	}
++	at := time.Now().In(time.FixedZone("Asia/Shanghai", 8*60*60))
++	dir := filepath.Join(base, at.Format("2006-01-02_150405.000000000"))
++	if err := os.MkdirAll(dir, 0700); err != nil {
++		logrus.Warnf("login diagnostic directory: %v", err)
++		return
++	}
++	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
++	defer cancel()
++	p := page.Context(ctx)
++	state := map[string]string{"at": at.Format("2006-01-02 15:04:05"), "error": cause.Error()}
++	if info, err := p.Info(); err == nil {
++		state["url"] = info.URL
++		state["title"] = info.Title
++	}
++	if html, err := p.HTML(); err == nil {
++		_ = os.WriteFile(filepath.Join(dir, "page.html"), []byte(html), 0600)
++	} else {
++		state["html_error"] = err.Error()
++	}
++	if png, err := p.Screenshot(false, nil); err == nil {
++		_ = os.WriteFile(filepath.Join(dir, "page.png"), png, 0600)
++	} else {
++		state["screenshot_error"] = err.Error()
++	}
++	data, _ := json.MarshalIndent(state, "", "  ")
++	_ = os.WriteFile(filepath.Join(dir, "state.json"), data, 0600)
++	logrus.Warnf("login diagnostic saved: %s", dir)
++}
+diff --git a/xiaohongshu/login_qrcode_local_integration_test.go b/xiaohongshu/login_qrcode_local_integration_test.go
+new file mode 100644
+index 0000000..f62fb99
+--- /dev/null
++++ b/xiaohongshu/login_qrcode_local_integration_test.go
+@@ -0,0 +1,71 @@
++//go:build integration
++
++package xiaohongshu
++
++import (
++	"context"
++	"os"
++	"path/filepath"
++	"testing"
++	"time"
++
++	"github.com/go-rod/rod"
++	"github.com/stretchr/testify/require"
++)
++
++// 所有请求均在浏览器内拦截；不用Cookie，不访问平台。
++func TestLoginQRCodeLocal(t *testing.T) {
++	b := newSearchFixtureBrowser(t)
++	for _, tc := range []struct {
++		name, html string
++		loggedIn   bool
++		wantError  bool
++		stage      string
++	}{
++		{name: "qr", html: `<div class="login-container"><img class="qrcode-img" src="data:image/png;base64,fixture"></div>`},
++		{name: "logged_in", html: `<div class="main-container"><div class="user"><div class="link-wrapper"><a class="channel">我</a></div></div></div>`, loggedIn: true},
++		{name: "state_logged_in", html: `<script>window.__INITIAL_STATE__={user:{userInfo:{value:{guest:false,userId:"fixture-user",nickname:"fixture"}}}}</script>`, loggedIn: true},
++		{name: "guest_not_logged_in", html: `<script>window.__INITIAL_STATE__={user:{userInfo:{value:{guest:true,userId:"guest"}}}}</script><div class="login-container"><img class="qrcode-img" src="data:image/png;base64,fixture"></div>`},
++		{name: "guest_open_login", html: `<button id="login-btn" onclick="this.outerHTML='<div class=&quot;login-container&quot;><img class=&quot;qrcode-img&quot; src=&quot;data:image/png;base64,fixture&quot;></div>'">登录</button>`},
++		{name: "missing_qr", html: `<main>fixture-no-qr</main>`, wantError: true},
++		{name: "security_qr", html: `<div class="qrcode-container"><img class="qrcode-img" src="data:image/png;base64,fixture"></div><script>history.replaceState(null,'','/website-login/captcha')</script>`, stage: "security_verification"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			p := b.MustPage()
++			defer p.Close()
++			router := p.HijackRequests()
++			router.MustAdd("*", func(h *rod.Hijack) {
++				h.OnError = func(error) {}
++				h.Response.SetHeader("Content-Type", "text/html; charset=utf-8")
++				h.Response.SetBody(tc.html)
++			})
++			go router.Run()
++			defer router.Stop()
++			dir := t.TempDir()
++			t.Setenv("XHS_LOGIN_DIAGNOSTICS", dir)
++			ctx, cancel := context.WithTimeout(t.Context(), 2*time.Second)
++			defer cancel()
++			started := time.Now()
++			img, loggedIn, err := NewLogin(p).FetchQrcodeImage(ctx)
++			if tc.wantError {
++				require.ErrorContains(t, err, "wait for login QR element")
++				require.Less(t, time.Since(started), 5*time.Second)
++				files, err := filepath.Glob(filepath.Join(dir, "*", "page.html"))
++				require.NoError(t, err)
++				require.NotEmpty(t, files)
++				html, err := os.ReadFile(files[0])
++				require.NoError(t, err)
++				require.Contains(t, string(html), "fixture-no-qr")
++				return
++			}
++			require.NoError(t, err)
++			require.Equal(t, tc.loggedIn, loggedIn)
++			if !tc.loggedIn {
++				require.Equal(t, "data:image/png;base64,fixture", img)
++			}
++			if tc.stage != "" {
++				require.Equal(t, tc.stage, NewLogin(p).QrcodeStage(ctx))
++			}
++		})
++	}
++}

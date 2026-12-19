@@ -1,0 +1,4 @@
+interface:
+  display_name: "小红书双路线信息采集"
+  short_description: "比较 MCP 与 EgoLite，快速完成新电脑接入及可追溯采集"
+  default_prompt: "使用 $xiaohongshu-research 帮我选择采集路线，并搜集指定主题的帖子、评论、回复及图片。"
