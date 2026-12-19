@@ -151,6 +151,7 @@ agent-backpack/
 
 - [Oink 双 Windows 协同适配指南](docs/tools/oink.md)
 - [搜狗输入法自定义短语：时间戳快捷输入](docs/tools/sogou-input-method.md)
+- [VS Code 必装扩展](docs/tools/vscode-extensions.md)
 
 ---
 
