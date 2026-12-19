@@ -34,6 +34,8 @@ Copy-Item $phrase "$phrase.bak" -ErrorAction SilentlyContinue
 
 ### Ubuntu / Linux（搜狗输入法 Linux 版）
 
+> 历史方案说明：本机已于 2026-12-19 迁移到 fcitx5 + Rime（雾凇拼音），详见 [Ubuntu fcitx5 + Rime 配置](../guides/ubuntu/fcitx5-rime.md)。以下 Sogou Linux 说明仅适用于仍保留搜狗 fcitx4 的机器。
+
 在 Ubuntu 24.04 + 搜狗输入法 4.2.1.145 实测，Linux 版的真实路径与生效方式与 Windows 不同：
 
 ```text

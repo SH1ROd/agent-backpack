@@ -1,0 +1,15 @@
+[Behavior]
+ActiveByDefault=True
+
+[Hotkey]
+EnumerateWithTriggerKeys=True
+EnumerateSkipFirst=False
+
+[Hotkey/TriggerKeys]
+0=Control+space
+1=Zenkaku_Hankaku
+2=Alt+Shift_L
+3=Alt+Shift_R
+
+[Hotkey/AltTriggerKeys]
+0=

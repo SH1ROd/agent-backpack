@@ -1,0 +1,10 @@
+--- a/lua/date_translator.lua
++++ b/lua/date_translator.lua
+@@ -57,6 +57,7 @@
+             period_name = "凌晨"
+         end
+
++        yield_cand(seg, os.date('%Y-%m-%d_%H%M%S', current_time))
+         yield_cand(seg, os.date('%H:%M', current_time))
+         yield_cand(seg, os.date('%H:%M:%S', current_time))
+         yield_cand(seg, period_name .. " " .. os.date("%I:%M", current_time))

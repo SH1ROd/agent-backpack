@@ -8,6 +8,7 @@
 - [Ubuntu AI 编程环境配置攻略](ubuntu/claude-code-deepseek.md) — Node.js + Claude Code + CC Switch + DeepSeek 完整图文教程与踩坑记录
 - [Ubuntu Git & GitHub 首次配置教程](ubuntu/git-github.md) — Git 用户信息、SSH 密钥、GitHub 首次连接与日常流程
 - [Ubuntu / Linux 下的 Gitea 认证](ubuntu/gitea-auth.md) — 私人 Gitea 的 SSH / HTTPS 认证与只读验证（替代 Windows PowerShell 脚本的 Linux 步骤）
+- [Ubuntu fcitx5 + Rime（雾凇拼音）配置](ubuntu/fcitx5-rime.md) — 从搜狗 fcitx4 迁移、rime-ice 部署、`Alt+Shift`/`Shift` 切换与 `rq`/`sj` 定制
 
 ## Windows
 
