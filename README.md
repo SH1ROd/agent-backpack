@@ -94,7 +94,9 @@ agent-backpack/
 │   ├── smoke.ps1                 # 离线 smoke test
 │   └── fixtures/                 # 仅伪数据
 └── tools/
-    └── vscode-claude-session-restore/  # 多会话自动恢复 VS Code 扩展
+    ├── vscode-claude-session-restore/  # 多会话自动恢复 VS Code 扩展
+    ├── bilibili-research/              # B 站开源项目检索、视频提取与富文本归档工具
+    └── xiaohongshu-research/           # 小红书双路线检索、采集与归档
 ```
 
 ---
@@ -126,6 +128,20 @@ agent-backpack/
 - 默认只在受信任工作区启用，自动恢复的额外参数（例如 `--dangerously-skip-permissions`）需要你在设置中显式配置。
 
 它属于本仓库的可选工具，不影响 `doctor.ps1` / bootstrap 的安全边界。
+
+### B 站开源项目检索与富文本归档工具
+
+[`tools/bilibili-research/`](tools/bilibili-research/README.md) 是一个基于 Python 标准库（可选搭配本机 `yt-dlp` / `ffmpeg` / 本地 ASR）的 B 站研究与归档工具：
+
+- 支持同义词与开源特征词扩展搜索、多排序召回、去重及小众/新项目加权评分；
+- 自动提取视频元数据、简介与评论中的 GitHub/Gitee 链接、置顶与高赞评论、在线字幕（或可选本地 ASR 转写）及关键帧；
+- 同时输出 AI 易读的 `context.md` / `archive.json`、兼容富文本工作区的 `report.mdx`，以及双击可离线打开的单文件 `report.html`。
+
+---
+
+### 小红书检索与归档工具
+
+小红书工具提供本地 MCP 和 EgoLite 浏览器两条路线，可搜索笔记、采集正文和评论，并把结果整理成可追溯的 JSONL 记录。两条路线共用归档校验，首次接入需单独准备运行环境和登录。 [工具入口](tools/xiaohongshu-research/README.md)
 
 ---
 
