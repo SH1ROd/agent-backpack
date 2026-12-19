@@ -7,6 +7,7 @@
 | 扩展 ID | 显示名 | 版本基线 | 用途 |
 | --- | --- | --- | --- |
 | `rjwang.vscode-office-enhanced` | Office Viewer Enhanced | `3.7.4` | 在 VS Code 中预览 Word、Excel、PDF、Markdown 等，支持导出内嵌图片的 HTML 与 Mermaid v11 图表 |
+| `MS-CEINTL.vscode-language-pack-zh-hans` | Chinese (Simplified) (简体中文) Language Pack | `1.148.2026121910` | VS Code 简体中文界面语言包 |
 
 ### rjwang.vscode-office-enhanced（Office Viewer Enhanced）
 
@@ -56,3 +57,30 @@ code --extensions-dir "$env:VSCODE_EXTENSIONS" --install-extension rjwang.vscode
 
 - 本机曾同时安装原版 `cweijan.vscode-office@4.1.8`；2026-12-19 已卸载原版，仅保留 `rjwang.vscode-office-enhanced`，避免两个 Office 预览扩展重复注册。
 - 卸载：`code --uninstall-extension rjwang.vscode-office-enhanced`。
+
+### MS-CEINTL.vscode-language-pack-zh-hans（简体中文语言包）
+
+- **发布者**：`MS-CEINTL`
+- **当前版本**：`1.148.2026121910`（本机实测；语言包版本随 VS Code 版本和更新节奏变化，一般直接装最新版）
+- **市场页**：<https://marketplace.visualstudio.com/items?itemName=MS-CEINTL.vscode-language-pack-zh-hans>
+- **源码仓库**：<https://github.com/Microsoft/vscode-loc>
+- **定位**：微软官方简体中文界面语言包。
+
+#### 安装与启用
+
+```powershell
+code --install-extension MS-CEINTL.vscode-language-pack-zh-hans
+```
+
+安装后执行命令面板 **Configure Display Language**，选择“中文(简体)”，按提示重载窗口。
+
+#### 验证
+
+- `code --list-extensions --show-versions` 应包含 `ms-ceintl.vscode-language-pack-zh-hans`。
+- 重载后 VS Code 菜单、命令面板和设置页显示为简体中文。
+
+#### 卸载
+
+```powershell
+code --uninstall-extension MS-CEINTL.vscode-language-pack-zh-hans
+```
