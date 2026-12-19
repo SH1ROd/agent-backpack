@@ -48,12 +48,32 @@ assert.strictEqual(parsed.length, 3, 'invalid session ids must be filtered');
 assert.strictEqual(core.parseAgentsJson('').length, 0);
 assert.strictEqual(core.parseAgentsJson('[]').length, 0);
 
-const forFolder = core.sessionsForFolder(parsed, 'e:\\desktop\\agent-backpack\\');
-assert.strictEqual(forFolder.length, 2, 'path normalization should match slash/case variants');
+const forFolder = core.sessionsForFolder(parsed, 'e:\\desktop\\agent-backpack\\', 'win32');
+assert.strictEqual(forFolder.length, 2, 'Windows path normalization should match slash/case variants');
 assert.deepStrictEqual(
   forFolder.map(session => session.sessionId).sort(),
   [UUID_A, UUID_B].sort()
 );
+
+const posixSample = core.parseAgentsJson(
+  JSON.stringify([
+    { sessionId: UUID_A, cwd: '/home/sh1ro/Projects/Agent-Backpack' },
+    { sessionId: UUID_B, cwd: '/home/sh1ro/Projects/agent-backpack' },
+    { sessionId: UUID_C, cwd: '/home/sh1ro/Projects/agent-backpack/' }
+  ])
+);
+const posixFolder = core.sessionsForFolder(
+  posixSample,
+  '/home/sh1ro/Projects/agent-backpack/',
+  'linux'
+);
+assert.strictEqual(posixFolder.length, 2, 'POSIX paths should preserve case and tolerate trailing slash');
+assert.deepStrictEqual(
+  posixFolder.map(session => session.sessionId).sort(),
+  [UUID_B, UUID_C].sort()
+);
+assert.strictEqual(core.normalizePath('/home/sh1ro/', 'linux'), '/home/sh1ro');
+assert.strictEqual(core.normalizePath('/', 'linux'), '/');
 
 const snapshot = core.buildSnapshot(forFolder, 1);
 assert.strictEqual(snapshot.length, 1);
@@ -76,16 +96,41 @@ assert.strictEqual(
   'claude --resume ' + UUID_A + ' --dangerously-skip-permissions'
 );
 assert.strictEqual(
-  core.buildResumeCommand('C:\\Program Files\\PowerShell\\7\\pwsh.exe', UUID_A, []),
+  core.buildResumeCommand('C:\\Program Files\\PowerShell\\7\\pwsh.exe', UUID_A, [], 'win32'),
   '"C:\\Program Files\\PowerShell\\7\\pwsh.exe" --resume ' + UUID_A
+);
+assert.strictEqual(
+  core.buildResumeCommand('/home/sh1ro/My Tools/claude', UUID_A, ['--model', "it's"], 'linux'),
+  "'/home/sh1ro/My Tools/claude' --resume " + UUID_A + " --model 'it'\\''s'"
 );
 assert.throws(() => core.buildResumeCommand('claude', 'bad-id', []), /Invalid Claude session id/);
 
 assert.ok(core.isUuid(UUID_A));
 assert.ok(!core.isUuid('not-a-uuid'));
+assert.ok(core.isDirectExecutable(process.execPath));
+assert.ok(!core.isDirectExecutable('claude'));
+assert.strictEqual(core.findClaudeExecutable(process.execPath), process.execPath);
 
 const executable = core.findClaudeExecutable('claude');
 assert.strictEqual(typeof executable, 'string');
 assert.ok(executable.length > 0);
+if (process.platform !== 'win32') {
+  assert.ok(
+    executable === 'claude' || require('path').isAbsolute(executable),
+    'POSIX lookup should return an absolute path when found'
+  );
+}
+
+assert.ok(core.isLiveProcess(process.pid), 'current process should be live');
+assert.ok(!core.isLiveProcess(99999999), 'missing pid should not be live');
+const liveFiltered = core.filterLiveSessions([
+  { pid: process.pid, sessionId: UUID_A },
+  { pid: 99999999, sessionId: UUID_B },
+  { sessionId: UUID_C }
+]);
+assert.deepStrictEqual(
+  liveFiltered.map(session => session.sessionId),
+  [UUID_A, UUID_C]
+);
 
 console.log('core tests passed');

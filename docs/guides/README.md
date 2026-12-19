@@ -7,6 +7,7 @@
 - [Ubuntu 新电脑快速配置清单](ubuntu/quick-start.md) — 新机复装时按顺序执行的命令与验收清单（建议从这里开始）
 - [Ubuntu AI 编程环境配置攻略](ubuntu/claude-code-deepseek.md) — Node.js + Claude Code + CC Switch + DeepSeek 完整图文教程与踩坑记录
 - [Ubuntu Git & GitHub 首次配置教程](ubuntu/git-github.md) — Git 用户信息、SSH 密钥、GitHub 首次连接与日常流程
+- [Ubuntu / Linux 下的 Gitea 认证](ubuntu/gitea-auth.md) — 私人 Gitea 的 SSH / HTTPS 认证与只读验证（替代 Windows PowerShell 脚本的 Linux 步骤）
 
 ## Windows
 

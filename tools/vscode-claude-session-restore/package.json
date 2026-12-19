@@ -2,7 +2,7 @@
   "name": "claude-session-restore",
   "displayName": "Claude Session Restore",
   "description": "Snapshot active Claude Code sessions for a workspace and restore them in separate terminals when the workspace reopens.",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "publisher": "SH1ROd",
   "engines": {
     "vscode": "^1.94.0"
@@ -90,7 +90,7 @@
             "direct"
           ],
           "default": "shell",
-          "description": "shell: create a terminal and send the claude command. direct: launch the native claude.exe as the terminal process, skipping PowerShell/cmd startup. Use direct for experiments."
+          "description": "shell: create a terminal and send the claude command. direct: launch the resolved Claude Code executable as the terminal process, skipping shell startup. Use direct for experiments."
         },
         "claudeSessionRestore.diagnostics": {
           "type": "boolean",
@@ -112,7 +112,7 @@
         "claudeSessionRestore.claudeCommand": {
           "type": "string",
           "default": "claude",
-          "description": "Command used in restored terminals. Use 'claude' when it is on PATH, or an absolute path to claude.exe."
+          "description": "Command used in restored terminals. Use 'claude' when it is on PATH, or an absolute path to the Claude Code executable (claude.exe on Windows)."
         },
         "claudeSessionRestore.extraArgs": {
           "type": "array",

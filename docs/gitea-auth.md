@@ -1,5 +1,7 @@
 # Gitea 认证指南
 
+> Ubuntu / Linux 用户请同时参考 [Ubuntu / Linux 下的 Gitea 认证](guides/ubuntu/gitea-auth.md)（本文命令以 Windows PowerShell 为主）。
+
 ## 1. 先区分三件事
 
 | 层面 | 证明什么 | 是否自动影响其他层面 |

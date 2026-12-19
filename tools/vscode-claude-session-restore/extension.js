@@ -17,7 +17,7 @@ let restoreRunning = false;
 let snapshotRunning = false;
 let lastSyncSnapshotAt = 0;
 let lastRestoreAt = 0;
-const EXTENSION_VERSION = '0.1.0';
+const EXTENSION_VERSION = require('./package.json').version;
 
 function log(message) {
   try {
@@ -192,7 +192,7 @@ function querySessionsAsync(folder, claudeCommand) {
           return;
         }
         try {
-          resolve({ ok: true, sessions: core.parseAgentsJson(stdout) });
+          resolve({ ok: true, sessions: core.filterLiveSessions(core.parseAgentsJson(stdout)) });
         } catch (parseError) {
           resolve({ ok: false, error: 'Could not parse claude agents output: ' + parseError.message });
         }
@@ -376,10 +376,10 @@ async function restoreNow(context, manual) {
     let directExecutable = null;
     if (launchMode === 'direct') {
       const candidate = core.findClaudeExecutable(claudeCommand);
-      if (path.isAbsolute(candidate) && /\.exe$/i.test(candidate)) {
+      if (core.isDirectExecutable(candidate)) {
         directExecutable = candidate;
       } else {
-        log('launchMode=direct requested but no native claude.exe was resolved; using shell mode.');
+        log('launchMode=direct requested but no direct claude executable was resolved; using shell mode.');
       }
     }
     recordDiagnostic(context, 'restore.launchMode', {
@@ -577,7 +577,7 @@ function activate(context) {
   const config = getConfig();
   const folder = firstWorkspaceFolder();
   const restoreDelayMs = Math.max(0, Number(config.get('restoreDelayMs')) || 0);
-  log('Activated (v0.1.0); workspace=' + (folder ? folder.name : 'none') + '.');
+  log('Activated (v' + EXTENSION_VERSION + '); workspace=' + (folder ? folder.name : 'none') + '.');
   recordDiagnostic(context, 'activate.ready', {
     workspace: folder ? folder.name : null,
     activationMs: Date.now() - activateStartedAt,

@@ -26,13 +26,32 @@ VS Code 关闭时，普通终端里的 Claude 进程会结束。Claude Code 的�
 
 ### 从源码打包（推荐）
 
+Windows PowerShell：
+
 ```powershell
 cd tools\vscode-claude-session-restore
 npx --yes @vscode/vsce package --skip-license
-code --install-extension .\claude-session-restore-0.1.0.vsix
+code --install-extension .\claude-session-restore-0.1.2.vsix
+```
+
+Ubuntu / Linux：
+
+```bash
+cd tools/vscode-claude-session-restore
+npx --yes @vscode/vsce package --skip-license
+code --install-extension ./claude-session-restore-0.1.2.vsix
 ```
 
 安装后在 VS Code 里执行 `Developer: Reload Window`，或重新打开窗口。
+
+### Ubuntu / Linux 注意事项
+
+- 默认 `launchMode=shell` 在 Linux 同样可用：扩展会在 VS Code 默认终端中发送 `claude --resume <sessionId>`。如桌面启动的 VS Code 终端没有加载 nvm，请在设置里把 `claudeSessionRestore.claudeCommand` 设为 `command -v claude` 的绝对路径。
+- 扩展宿主查询 `claude agents --json` 时会依次尝试配置的命令、`PATH` 与 `~/.nvm/versions/node/*/bin/`，避免从桌面图标启动 VS Code 时找不到 nvm 中的 `claude`。
+- `launchMode=direct` 在 Linux 下要求解析到绝对路径的可执行文件；路径以可执行权限判断，不再只接受 `.exe`。
+- 工作区路径匹配在 Windows 上保持不区分大小写与斜杠归一化；在 Linux/macOS 上保留大小写并去除末尾斜杠。
+- 在 Linux 上会过滤残留进程（`/proc/<pid>` 不存在、状态 `T/Z/X`、或标准输入 TTY 已标记为 `(deleted)`），避免注销后残留的旧 Claude 进程被误判为活动会话而跳过恢复。
+- 首次安装后如提示发布者未受信任，按下方 VS Code 1.97+ 发布者信任步骤处理。
 
 > **自定义扩展目录（`VSCODE_EXTENSIONS`）**：如果你迁移过 VS Code 扩展目录，`code --install-extension` 可能装到默认目录而不是当前窗口使用的目录。请改用：
 >
@@ -82,7 +101,7 @@ node test/extension.test.js
 | `claudeSessionRestore.snapshotIntervalSeconds` | `30` | 快照周期；0 关闭定时器 |
 | `claudeSessionRestore.restoreDelayMs` | `0` | 激活后延迟多久开始恢复；0 为立即开始 |
 | `claudeSessionRestore.staggerMs` | `0` | 每个终端之间的间隔；0 为并行创建 |
-| `claudeSessionRestore.launchMode` | `shell` | `shell` 走 PowerShell + `claude` 命令；`direct` 直接以原生 `claude.exe` 作为终端进程，跳过 shell 启动 |
+| `claudeSessionRestore.launchMode` | `shell` | `shell` 在默认终端中执行 `claude` 命令；`direct` 直接以解析到的 Claude 可执行文件作为终端进程，跳过 shell 启动 |
 | `claudeSessionRestore.diagnostics` | `true` | 把阶段耗时写入扩展工作区存储的 `restore-diagnostics.jsonl` |
 | `claudeSessionRestore.maxSessions` | `8` | 每个工作区最多快照/恢复多少个会话 |
 | `claudeSessionRestore.revealTerminals` | `true` | 是否显示第一个恢复的终端 |
@@ -156,9 +175,9 @@ node "E:\Desktop\agent-backpack\tools\vscode-claude-session-restore\scripts\meas
 
 把整个 `tools/vscode-claude-session-restore` 目录带到其他 PC，或从 agent-backpack 仓库获取，然后：
 
-```powershell
+```bash
 npx --yes @vscode/vsce package --skip-license
-code --install-extension .\claude-session-restore-0.1.0.vsix
+code --install-extension ./claude-session-restore-0.1.2.vsix
 ```
 
 要求目标 PC 已安装 Claude Code CLI，并且 `claude agents --json` 可用。快照是每台机器/每个工作区独立的，不会跨机器同步。

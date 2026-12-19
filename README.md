@@ -96,6 +96,7 @@ agent-backpack/
 │   └── fixtures/                 # 仅伪数据
 └── tools/
     ├── vscode-claude-session-restore/  # 多会话自动恢复 VS Code 扩展
+    ├── ubuntu-login-heal/              # Ubuntu 登录自愈脚本（Clash 代理端口 / 残留 Claude 进程）
     ├── bilibili-research/              # B 站开源项目检索、视频提取与富文本归档工具
     └── xiaohongshu-research/           # 小红书双路线检索、采集与归档
 ```

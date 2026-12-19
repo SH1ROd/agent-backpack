@@ -1,20 +1,27 @@
 'use strict';
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
 const TERMINAL_PREFIX = 'Claude: ';
 
-function normalizePath(value) {
+function normalizePath(value, platform) {
   if (!value) {
     return '';
   }
-  return String(value)
-    .replace(/^\\\\\?\\/, '')
-    .replace(/\//g, '\\')
-    .replace(/\\+$/, '')
-    .toLowerCase();
+  const plat = platform || process.platform;
+  const raw = String(value);
+  if (plat === 'win32') {
+    return raw
+      .replace(/^\\\\\?\\/, '')
+      .replace(/\//g, '\\')
+      .replace(/\\+$/, '')
+      .toLowerCase();
+  }
+  const trimmed = raw.replace(/\/+$/, '');
+  return trimmed || '/';
 }
 
 function isUuid(value) {
@@ -33,12 +40,12 @@ function parseAgentsJson(text) {
   return data.filter(item => item && typeof item === 'object' && isUuid(item.sessionId));
 }
 
-function sessionsForFolder(sessions, folderPath) {
-  const target = normalizePath(folderPath);
+function sessionsForFolder(sessions, folderPath, platform) {
+  const target = normalizePath(folderPath, platform);
   if (!target) {
     return [];
   }
-  return (sessions || []).filter(session => normalizePath(session.cwd) === target);
+  return (sessions || []).filter(session => normalizePath(session.cwd, platform) === target);
 }
 
 function buildSnapshot(sessions, maxSessions) {
@@ -82,77 +89,228 @@ function terminalName(session) {
   return TERMINAL_PREFIX + name + ' [' + shortId(session.sessionId) + ']';
 }
 
-function quoteToken(token) {
+function quoteToken(token, platform) {
   const value = String(token);
-  if (!/\s/.test(value)) {
+  if (!value) {
+    return '""';
+  }
+  const plat = platform || process.platform;
+  if (plat === 'win32') {
+    if (!/\s/.test(value)) {
+      return value;
+    }
+    return '"' + value.replace(/"/g, '\\"') + '"';
+  }
+  if (/^[A-Za-z0-9_@%+=:,./-]+$/.test(value)) {
     return value;
   }
-  return '"' + value.replace(/"/g, '\\"') + '"';
+  return "'" + value.replace(/'/g, "'\\''") + "'";
 }
 
-function buildCommand(claudeCommand, args) {
-  return [quoteToken(claudeCommand || 'claude')]
-    .concat((args || []).map(quoteToken))
+function buildCommand(claudeCommand, args, platform) {
+  const plat = platform || process.platform;
+  return [quoteToken(claudeCommand || 'claude', plat)]
+    .concat((args || []).map(arg => quoteToken(arg, plat)))
     .join(' ');
 }
 
-function buildResumeCommand(claudeCommand, sessionId, extraArgs) {
+function buildResumeCommand(claudeCommand, sessionId, extraArgs, platform) {
   if (!isUuid(sessionId)) {
     throw new Error('Invalid Claude session id');
   }
-  return buildCommand(claudeCommand, ['--resume', sessionId].concat(extraArgs || []));
+  return buildCommand(claudeCommand, ['--resume', sessionId].concat(extraArgs || []), platform);
 }
 
-function buildAttachCommand(claudeCommand, idOrName, extraArgs) {
-  return buildCommand(claudeCommand, ['attach', idOrName].concat(extraArgs || []));
+function buildAttachCommand(claudeCommand, idOrName, extraArgs, platform) {
+  return buildCommand(claudeCommand, ['attach', idOrName].concat(extraArgs || []), platform);
 }
 
-function findClaudeExecutable(configured) {
-  const setting = String(configured || 'claude').trim();
-  if (path.isAbsolute(setting) && fs.existsSync(setting)) {
-    return setting;
+function isExecutableFile(candidate, platform) {
+  try {
+    if (!fs.statSync(candidate).isFile()) {
+      return false;
+    }
+    if (platform === 'win32') {
+      return true;
+    }
+    fs.accessSync(candidate, fs.constants.X_OK);
+    return true;
+  } catch (_) {
+    return false;
   }
-  if (process.platform !== 'win32') {
-    return setting;
+}
+
+function findOnPath(command, platform) {
+  const plat = platform || process.platform;
+  const dirs = String(process.env.PATH || '')
+    .split(path.delimiter)
+    .filter(Boolean);
+  const extensions =
+    plat === 'win32'
+      ? String(process.env.PATHEXT || '.EXE;.CMD;.BAT;.COM')
+          .split(';')
+          .filter(Boolean)
+      : [''];
+  for (const dir of dirs) {
+    for (const extension of extensions) {
+      const suffix =
+        extension && !command.toLowerCase().endsWith(extension.toLowerCase()) ? extension : '';
+      const candidate = path.join(dir, command + suffix);
+      if (isExecutableFile(candidate, plat)) {
+        return candidate;
+      }
+    }
+  }
+  return null;
+}
+
+function findNvmExecutable(command, platform) {
+  if ((platform || process.platform) === 'win32') {
+    return null;
   }
   try {
-    const out = execFileSync('where.exe', ['claude'], {
-      encoding: 'utf8',
-      timeout: 5000,
-      windowsHide: true
-    });
-    const lines = String(out)
-      .split(/\r?\n/)
-      .map(line => line.trim())
-      .filter(Boolean);
-    for (const line of lines) {
-      if (/\.exe$/i.test(line) && fs.existsSync(line)) {
-        return line;
-      }
-      if (/\.cmd$/i.test(line)) {
-        const candidate = path.join(
-          path.dirname(line),
-          'node_modules',
-          '@anthropic-ai',
-          'claude-code',
-          'bin',
-          'claude.exe'
-        );
-        if (fs.existsSync(candidate)) {
-          return candidate;
-        }
+    const base = path.join(os.homedir(), '.nvm', 'versions', 'node');
+    if (!fs.existsSync(base)) {
+      return null;
+    }
+    const versions = fs.readdirSync(base).sort().reverse();
+    for (const version of versions) {
+      const candidate = path.join(base, version, 'bin', command);
+      if (isExecutableFile(candidate, platform)) {
+        return candidate;
       }
     }
   } catch (_) {
     // Fall through to the configured command.
   }
+  return null;
+}
+
+function findClaudeExecutable(configured, platform) {
+  const plat = platform || process.platform;
+  const setting = String(configured || 'claude').trim();
+  if (path.isAbsolute(setting)) {
+    return setting;
+  }
+  if (plat === 'win32') {
+    try {
+      const out = execFileSync('where.exe', [setting || 'claude'], {
+        encoding: 'utf8',
+        timeout: 5000,
+        windowsHide: true
+      });
+      const lines = String(out)
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(Boolean);
+      for (const line of lines) {
+        if (/\.exe$/i.test(line) && fs.existsSync(line)) {
+          return line;
+        }
+        if (/\.cmd$/i.test(line)) {
+          const candidate = path.join(
+            path.dirname(line),
+            'node_modules',
+            '@anthropic-ai',
+            'claude-code',
+            'bin',
+            'claude.exe'
+          );
+          if (fs.existsSync(candidate)) {
+            return candidate;
+          }
+        }
+      }
+    } catch (_) {
+      // Fall through to PATH lookup.
+    }
+  }
+  if (plat !== 'win32') {
+    if (setting.includes('/')) {
+      const resolved = path.resolve(setting);
+      if (isExecutableFile(resolved, plat)) {
+        return resolved;
+      }
+    }
+    const onPath = findOnPath(setting, plat);
+    if (onPath) {
+      return onPath;
+    }
+    const fromNvm = findNvmExecutable(setting, plat);
+    if (fromNvm) {
+      return fromNvm;
+    }
+  } else {
+    const onPath = findOnPath(setting, plat);
+    if (onPath) {
+      return onPath;
+    }
+  }
   return setting;
+}
+
+function isDirectExecutable(candidate, platform) {
+  const plat = platform || process.platform;
+  if (!candidate || !path.isAbsolute(candidate)) {
+    return false;
+  }
+  if (plat === 'win32') {
+    return /\.exe$/i.test(candidate) && fs.existsSync(candidate);
+  }
+  return isExecutableFile(candidate, plat);
+}
+
+function isLiveProcess(pid, platform) {
+  if (!pid) {
+    return true;
+  }
+  const plat = platform || process.platform;
+  if (plat !== 'linux') {
+    try {
+      process.kill(Number(pid), 0);
+      return true;
+    } catch (error) {
+      return Boolean(error && error.code === 'EPERM');
+    }
+  }
+  try {
+    const stat = fs.readFileSync('/proc/' + pid + '/stat', 'utf8');
+    const closeParen = stat.lastIndexOf(')');
+    const state = closeParen >= 0 ? stat.slice(closeParen + 2).split(/\s+/)[0] : '';
+    if (state === 'T' || state === 't' || state === 'Z' || state === 'X') {
+      return false;
+    }
+    try {
+      const tty = fs.readlinkSync('/proc/' + pid + '/fd/0');
+      if (/\(deleted\)$/.test(tty)) {
+        return false;
+      }
+    } catch (_) {
+      return false;
+    }
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+function filterLiveSessions(sessions, platform) {
+  const plat = platform || process.platform;
+  return (sessions || []).filter(session => {
+    if (!session || typeof session !== 'object') {
+      return false;
+    }
+    if (!session.pid) {
+      return true;
+    }
+    return isLiveProcess(session.pid, plat);
+  });
 }
 
 function querySessionsSync(folderPath, claudeCommand, timeoutMs) {
   const exe = findClaudeExecutable(claudeCommand);
   const timeout = timeoutMs || 8000;
-  if (process.platform === 'win32' && (!path.isAbsolute(exe) || !/\.exe$/i.test(exe))) {
+  if (process.platform === 'win32' && !isDirectExecutable(exe)) {
     throw new Error('Claude Code CLI not found. Set claudeSessionRestore.claudeCommand to claude.exe.');
   }
   const output = execFileSync(exe, ['agents', '--json'], {
@@ -161,7 +319,7 @@ function querySessionsSync(folderPath, claudeCommand, timeoutMs) {
     timeout,
     windowsHide: true
   });
-  return parseAgentsJson(output);
+  return filterLiveSessions(parseAgentsJson(output));
 }
 
 module.exports = {
@@ -177,5 +335,8 @@ module.exports = {
   buildResumeCommand,
   buildAttachCommand,
   findClaudeExecutable,
+  isDirectExecutable,
+  isLiveProcess,
+  filterLiveSessions,
   querySessionsSync
 };
