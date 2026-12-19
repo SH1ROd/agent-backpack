@@ -40,3 +40,4 @@ Thumbs.db
 
 # Local agent state (never commit)
 .agent-backpack.local/
+.codex-attachments/
