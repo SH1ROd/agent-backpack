@@ -77,9 +77,9 @@ clean_stale_clash_core() {
     ppid=$(awk '{print $4}' "/proc/$pid/stat" 2>/dev/null || true)
     [ -n "$ppid" ] || continue
     parent_comm=$(cat "/proc/$ppid/comm" 2>/dev/null || true)
-    if [ "$parent_comm" = "clash-verge" ]; then
-      continue
-    fi
+    case "$parent_comm" in
+      clash-verge*) continue ;;
+    esac
     log "kill orphan clash core pid=$pid ppid=$ppid parent=${parent_comm:-unknown}"
     kill -TERM "$pid" 2>/dev/null || true
     sleep 0.3
@@ -99,6 +99,10 @@ clash_listener_pid() {
   ss -ltnp 2>/dev/null | grep -F '127.0.0.1:7897' | sed -n 's/.*pid=\([0-9][0-9]*\).*/\1/p' | head -n 1
 }
 
+clash_port_listening() {
+  ss -ltn 2>/dev/null | awk '{print $4}' | grep -qE '127\.0\.0\.1:7897$'
+}
+
 heal_clash() {
   local sock="/tmp/verge/verge-mihomo.sock"
   local cfg="$HOME/.local/share/io.github.clash-verge-rev.clash-verge-rev/clash-verge.yaml"
@@ -110,6 +114,12 @@ heal_clash() {
 
     if [ -n "$newest" ] && [ -n "$listener" ] && [ "$newest" = "$listener" ]; then
       log "clash 127.0.0.1:7897 listening (pid=$listener)"
+      return 0
+    fi
+
+    # Service mode runs verge-mihomo as root; unprivileged ss cannot show its pid.
+    if clash_port_listening && [ -z "$listener" ] && [ -n "$newest" ]; then
+      log "clash 127.0.0.1:7897 listening (service mode, pid hidden; core=$newest)"
       return 0
     fi
 
@@ -134,9 +144,20 @@ heal_clash() {
   log "clash heal timeout (newest=${newest:-none} listener=${listener:-none})"
 }
 
+check_tun_rules() {
+  if ip rule show 2>/dev/null | grep -qE '^(9000|9001|9002|9010):'; then
+    if ip link show 2>/dev/null | grep -qE '^[0-9]+: Meta:'; then
+      log "TUN rules active (Meta interface present)"
+    else
+      log "stale TUN rules detected without Meta interface; run: sudo bash tools/ubuntu-login-heal/cleanup-tun-rules.sh"
+    fi
+  fi
+}
+
 start_fcitx5
 clean_stale_claude
 clean_stale_clash_core
 heal_clash
+check_tun_rules
 log "login heal done"
 exit 0

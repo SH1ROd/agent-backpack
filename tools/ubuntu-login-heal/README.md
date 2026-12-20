@@ -9,10 +9,13 @@
 
 - 启动 `fcitx5`：若登录后 fcitx5 未运行则启动（解决 GNOME X11 下 fcitx5 未自动拉起导致“输入法没了”）。
 - 只清理 **标准输入 TTY 已删除/缺失** 的 `claude` 进程；正常交互会话（`/dev/pts/N`）不会被触碰。
-- 清理父进程不是 `clash-verge` 的孤儿 `verge-mihomo` 进程。
-- 登录后等待并校验 `127.0.0.1:7897` 的监听进程是否为当前最新的 `verge-mihomo`；不匹配或未监听时通过本地控制 socket 重新加载 `clash-verge.yaml`，持续重试直到绑定成功。
+- 清理父进程不是 `clash-verge*` 的孤儿 `verge-mihomo` 进程；父进程为 `clash-verge` 或 `clash-verge-service`（comm 截断为 `clash-verge-ser`）的正常内核不会被触碰。
+- 登录后等待并校验 `127.0.0.1:7897` 的监听进程是否为当前最新的 `verge-mihomo`；service 模式下内核 PID 对普通用户不可见时，端口已监听且存在内核即视为正常，不会重复重载。
+- 检测无 `Meta` 接口时残留的 TUN `ip rule` 并记录日志，提示使用 `cleanup-tun-rules.sh` 清理（清理需要 sudo，不自动执行）。
 - 不修改系统级配置，不需要 sudo。
 - 日志：`~/.local/state/agent-backpack/login-heal.log`
+
+辅助脚本 `cleanup-tun-rules.sh`：在 Clash TUN 正常关闭后手动清理残留规则（需要 sudo）。
 
 ## 安装（用户级）
 
