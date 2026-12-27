@@ -99,6 +99,7 @@ agent-backpack/
     ├── ubuntu-login-heal/              # Ubuntu 登录自愈脚本（Clash 代理端口 / 残留 Claude 进程）
     ├── ubuntu-rime-config/             # Ubuntu fcitx5 + Rime 配置模板与 sj 日期补丁
     ├── bilibili-research/              # B 站开源项目检索、视频提取与富文本归档工具
+    ├── ego-web-workflows/             # 跨站调研、工具发现与浏览器操作技能
     └── xiaohongshu-research/           # 小红书双路线检索、采集与归档
 ```
 
@@ -139,6 +140,14 @@ agent-backpack/
 - 支持同义词与开源特征词扩展搜索、多排序召回、去重及小众/新项目加权评分；
 - 自动提取视频元数据、简介与评论中的 GitHub/Gitee 链接、置顶与高赞评论、在线字幕（或可选本地 ASR 转写）及关键帧；
 - 同时输出 AI 易读的 `context.md` / `archive.json`、兼容富文本工作区的 `report.mdx`，以及双击可离线打开的单文件 `report.html`。
+
+---
+
+### EgoLite 跨站调研与工具选择
+
+[新机接入和离线发现](tools/ego-web-workflows/README.md) · [Agent 入口](tools/ego-web-workflows/SKILL.md)
+
+先按任务查找已有专用工具，再用 EgoLite 补查动态页面或完成已授权的交互。支持直接阅读，也可按需复制到单个 Agent 的技能目录。无需改动 bootstrap，不附带浏览器或登录状态。
 
 ---
 

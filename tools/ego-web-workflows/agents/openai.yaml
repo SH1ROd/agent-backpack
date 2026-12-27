@@ -1,0 +1,4 @@
+interface:
+  display_name: "EgoLite 跨站调研与操作"
+  short_description: "发现专用工具，按需组合 EgoLite 开展跨站调研和操作核验"
+  default_prompt: "使用 $ego-web-workflows 先选合适的工具，用只读样本验证后完成调研，列出来源与缺口。"
